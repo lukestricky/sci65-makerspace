@@ -31,6 +31,8 @@ Put the file in `images/`, then add an `<img>` inside the matching `<figure clas
 
 The photo covers the grey label box.
 
+Photos of the space are by Krista Jahnke Photography; keep the credit line if you reuse them.
+
 ## Fill in content
 
 Search all files for `[` to find placeholders such as `[BUILDING, ROOM]` or `[TIME]`, and replace them with real text.
