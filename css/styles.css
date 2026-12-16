@@ -613,3 +613,23 @@ a:hover { color: var(--red); }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* ---------- 3D printing guide additions ---------- */
+.step__content { min-width: 0; }
+.step__content .step__title { margin-bottom: 10px; }
+.step-list { margin: 0 0 12px; padding-left: 22px; color: var(--muted); }
+.step-list li { margin-bottom: 6px; }
+.step-list--sub { margin: 8px 0 0; list-style: lower-alpha; }
+.note { margin: 12px 0 0; padding: 12px 16px; border-left: 4px solid var(--gold); background: var(--bg); border-radius: 0 8px 8px 0; color: var(--text); font-size: 15px; }
+.note--warn { border-left-color: var(--red); }
+.note strong { color: var(--navy); }
+.printer-cards { display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 12px; }
+.printer-card { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.printer-card h3 { margin: 0; font-weight: 700; font-size: 20px; color: var(--navy); }
+.printer-card .step-list { margin: 0; }
+.opt-list { margin: 0 0 12px; display: grid; gap: 8px; color: var(--muted); }
+.opt-list dt { font-weight: 700; color: var(--navy); }
+.opt-list dd { margin: 0 0 4px; }
+.step__more { margin: 10px 0 0; font-size: 15px; }
+.step__more + .step__more { margin-top: 4px; }
+code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; }
