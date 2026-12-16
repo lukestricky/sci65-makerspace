@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soldering basics — SCI '65 Maker Space</title>
+  <meta name="description" content="A beginner guide to making clean, safe solder joints at the electronics benches in the Maker Space.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <div class="topbar">
+    <nav class="nav" aria-label="Main">
+      <a class="nav__brand" href="index.html">
+        <figure class="ph ph--logo"><span>Logo</span></figure>
+        <span>SCI '65 Maker Space</span>
+      </a>
+      <div class="nav__links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="guides.html" aria-current="page">Guides</a>
+        <a href="projects.html">Projects</a>
+        <a href="supervisors.html">Supervisors</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </div>
+  <div class="gold-strip"></div>
+
+  <main>
+    <div class="crumbs">
+      <a class="link" href="guides.html">Guides</a> &rsaquo; Soldering
+    </div>
+    <header class="page-header page-header--compact">
+      <div class="container">
+        <p class="eyebrow anim-1">Guide</p>
+        <h1 class="page-title anim-2">Soldering basics</h1>
+        <p class="lead anim-3">How to make clean, safe solder joints at our electronics benches.</p>
+        <div class="gold-bar gold-bar--mb-22 anim-4"></div>
+        <div class="chips anim-4">
+          <span class="chip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#002452" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 20V8h12v12"/><path d="M9 8V4h6v4"/></svg>Benches: [NUMBER OF STATIONS]</span>
+          <span class="chip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#002452" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>Level: Beginner</span>
+          <span class="chip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#002452" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Time: [TIME]</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="section pt-40 pb-0 anim-4">
+      <figure class="ph ph--21x9 ph--round-8"><span>Guide hero photo</span></figure>
+    </div>
+
+    <div class="guide-layout">
+
+      <section id="before" class="panel panel--gold-top panel--tight rv">
+        <h2 class="callout-title">Before you start</h2>
+        <ul class="callout-list">
+          <li>Complete the soldering induction with a PACE supervisor.</li>
+          <li>Wear safety glasses.</li>
+          <li>Tie back long hair; no loose sleeves.</li>
+          <li>Check the extraction fan works before you start.</li>
+        </ul>
+      </section>
+      <div class="step-toolbar">
+        <p class="step-toolbar__hint">Tap a step to open it.</p>
+        <button type="button" class="btn-toggle-all" aria-pressed="false">Expand all</button>
+      </div>
+
+      <section id="kit" class="guide-block">
+        <details class="card step-toggle rv">
+          <summary>
+            <div class="step__num" aria-hidden="true">0</div>
+            <h2 class="step__title">Our soldering kit</h2>
+            <svg class="step-toggle__chev" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="step-toggle__body">
+            <div class="step__content">
+              <div class="printer-cards">
+                <div class="printer-card">
+                  <figure class="ph ph--4x3"><span>Photo: soldering iron</span></figure>
+                  <h3>Soldering iron</h3>
+                  <p>[IRON MODEL], temperature adjustable.</p>
+                </div>
+                <div class="printer-card">
+                  <figure class="ph ph--4x3"><span>Photo: extraction fan</span></figure>
+                  <h3>Extraction fan</h3>
+                  <p>Pulls fumes away from your face.</p>
+                </div>
+                <div class="printer-card">
+                  <figure class="ph ph--4x3"><span>Photo: tip cleaner</span></figure>
+                  <h3>Tip cleaner</h3>
+                  <p>Brass wool for most cleaning; [WET SPONGE IF AVAILABLE].</p>
+                </div>
+                <div class="printer-card">
+                  <figure class="ph ph--4x3"><span>Photo: flux</span></figure>
+                  <h3>Flux</h3>
+                  <p>Helps solder flow; [FLUX TYPE: pen / paste].</p>
+                </div>
+                <div class="printer-card">
+                  <figure class="ph ph--4x3"><span>Photo: solder</span></figure>
+                  <h3>Solder</h3>
+                  <p>Several sizes: [SOLDER SIZES]. [LEADED / LEAD-FREE].</p>
+                </div>
+                <div class="printer-card">
+                  <figure class="ph ph--4x3"><span>Photo: desoldering tools and helping hands</span></figure>
+                  <h3>Other tools</h3>
+                  <p>Desoldering braid, solder pump and helping hands [IF AVAILABLE].</p>
+                </div>
+              </div>
+              <p class="note">Ask a supervisor if anything is missing or damaged.</p>
+            </div>
+          </div>
+        </details>
+      </section>
+
+        <section id="safety" class="guide-block">
+          <details class="card step-toggle rv">
+            <summary>
+              <div class="step__num" aria-hidden="true">1</div>
+              <h2 class="step__title">Stay safe</h2>
+              <svg class="step-toggle__chev" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <div class="step-toggle__body">
+              <div class="step__content">
+                <ol class="step-list"><li>Keep the <strong>fan</strong> on and close to the joint.</li><li>Always put the iron back in its stand.</li><li>Never touch the <strong>tip</strong> or the metal shaft.</li><li>Don't eat or drink at the bench.</li><li>Wash your hands when you finish.</li></ol>
+                <p class="note note--warn">The tip runs at over 300 °C. Treat the iron as hot until it is fully cooled.</p>
+              </div>
+              <div class="step__media">
+                <figure class="ph ph--16x9"><span>Photo: iron resting safely in its stand</span></figure>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <section id="setup" class="guide-block">
+          <details class="card step-toggle rv">
+            <summary>
+              <div class="step__num" aria-hidden="true">2</div>
+              <h2 class="step__title">Set up the bench</h2>
+              <svg class="step-toggle__chev" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <div class="step-toggle__body">
+              <div class="step__content">
+                <ol class="step-list"><li>Turn on the extraction fan and point it at your work.</li><li>Place the iron stand on your dominant side.</li><li>Turn the iron on and set the temperature (see note).</li><li>Hold your board in the helping hands or PCB holder.</li></ol>
+                <p class="note">Start around 330 °C for leaded solder or 350 °C for lead-free. Go hotter only for large pads or thick wires.</p>
+              </div>
+              <div class="step__media">
+                <figure class="ph ph--16x9"><span>Photo: a tidy soldering bench</span></figure>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <section id="solder" class="guide-block">
+          <details class="card step-toggle rv">
+            <summary>
+              <div class="step__num" aria-hidden="true">3</div>
+              <h2 class="step__title">Pick the right solder</h2>
+              <svg class="step-toggle__chev" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <div class="step-toggle__body">
+              <div class="step__content">
+                <ol class="step-list"><li><strong>Thin</strong> solder ([THIN SIZE]) for small pads and fine pins.</li><li><strong>Medium</strong> solder ([MEDIUM SIZE]) for most through-hole work.</li><li><strong>Thick</strong> solder ([THICK SIZE]) for wires and big connectors.</li></ol>
+                <p class="note">Most solder has flux inside (the core). Add extra flux for tricky joints.</p>
+              </div>
+              <div class="step__media">
+                <figure class="ph ph--16x9"><span>Photo: solder reels in different sizes</span></figure>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <section id="tip" class="guide-block">
+          <details class="card step-toggle rv">
+            <summary>
+              <div class="step__num" aria-hidden="true">4</div>
+              <h2 class="step__title">Clean and tin the tip</h2>
+              <svg class="step-toggle__chev" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <div class="step-toggle__body">
+              <div class="step__content">
+                <ol class="step-list"><li>Wipe the hot tip in the brass wool.</li><li>Melt a little solder onto the tip to coat it.</li><li>A <strong>shiny silver</strong> tip is ready; a dull black tip needs cleaning.</li><li>Re-tin often while you work.</li></ol>
+                <p class="note">Don't file or scrape the tip. It ruins the plating.</p>
+              </div>
+              <div class="step__media">
+                <figure class="ph ph--16x9"><span>Photo: tinned tip next to a dull tip</span></figure>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <section id="joint" class="guide-block">
+          <details class="card step-toggle rv">
+            <summary>
+              <div class="step__num" aria-hidden="true">5</div>
+              <h2 class="step__title">Solder a through-hole joint</h2>
+              <svg class="step-toggle__chev" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <div class="step-toggle__body">
+              <div class="step__content">
+                <ol class="step-list"><li>Push the part through and bend the leads slightly to hold it.</li><li>Touch the tip to <strong>both</strong> the pad and the lead for 1–2 seconds.</li><li>Feed solder into the joint, not onto the tip.</li><li>Remove the solder, then the iron. Hold still while it cools.</li><li>Trim the lead above the joint.</li></ol>
+                <p class="note">A good joint is shiny and shaped like a small cone. A ball or a dull, grainy joint needs reheating.</p>
+              </div>
+              <div class="step__media">
+                <figure class="ph ph--16x9"><span>Photo: iron and solder touching a pad and lead</span></figure>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <section id="wires" class="guide-block">
+          <details class="card step-toggle rv">
+            <summary>
+              <div class="step__num" aria-hidden="true">6</div>
+              <h2 class="step__title">Join wires</h2>
+              <svg class="step-toggle__chev" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <div class="step-toggle__body">
+              <div class="step__content">
+                <ol class="step-list"><li>Slide <strong>heat-shrink</strong> tubing onto one wire first.</li><li>Strip about 5 mm, twist the strands.</li><li>Tin both wire ends.</li><li>Hold them together and heat until the solder flows.</li><li>Slide the heat-shrink over and shrink it with the heat gun [IF AVAILABLE].</li></ol>
+                <p class="note">Forgot the heat-shrink? You'll have to cut and redo it. Check first.</p>
+              </div>
+              <div class="step__media">
+                <figure class="ph ph--16x9"><span>Photo: two tinned wires being joined</span></figure>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <section id="flux" class="guide-block">
+          <details class="card step-toggle rv">
+            <summary>
+              <div class="step__num" aria-hidden="true">7</div>
+              <h2 class="step__title">Use flux</h2>
+              <svg class="step-toggle__chev" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <div class="step-toggle__body">
+              <div class="step__content">
+                <ol class="step-list"><li>Use extra flux for surface-mount parts, old parts and dull joints.</li><li>Apply a thin layer to the pad before heating.</li><li>Solder as normal.</li><li>Clean leftover flux with isopropyl alcohol (IPA) and a brush.</li></ol>
+                <p class="note">Flux fumes are irritating. Keep the extraction fan close.</p>
+              </div>
+              <div class="step__media">
+                <figure class="ph ph--16x9"><span>Photo: flux applied to a pad</span></figure>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <section id="fix" class="guide-block">
+          <details class="card step-toggle rv">
+            <summary>
+              <div class="step__num" aria-hidden="true">8</div>
+              <h2 class="step__title">Fix mistakes</h2>
+              <svg class="step-toggle__chev" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <div class="step-toggle__body">
+              <div class="step__content">
+                <ol class="step-list"><li><strong>Bridge</strong> between pins: add flux and drag the clean tip away.</li><li><strong>Too much solder</strong>: press braid on the joint and heat through it.</li><li><strong>Removing a part</strong>: use the solder pump while the joint is molten.</li><li>Cut off used braid; it only works once.</li></ol>
+                <p class="note">Don't heat one pad for long. Pads can lift off the board.</p>
+              </div>
+              <div class="step__media">
+                <figure class="ph ph--16x9"><span>Photo: desoldering braid on a joint</span></figure>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <section id="finish" class="guide-block">
+          <details class="card step-toggle rv">
+            <summary>
+              <div class="step__num" aria-hidden="true">9</div>
+              <h2 class="step__title">Shut down and tidy up</h2>
+              <svg class="step-toggle__chev" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <div class="step-toggle__body">
+              <div class="step__content">
+                <ol class="step-list"><li>Tin the tip with fresh solder before turning the iron off.</li><li>Turn off the iron and the fan.</li><li>Put solder, flux and tools back where you found them.</li><li>Clear clippings and wire bits off the bench.</li><li>Wash your hands. Report problems on [ISSUE LOG].</li></ol>
+              </div>
+              <div class="step__media">
+                <figure class="ph ph--16x9"><span>Photo: a cleared bench</span></figure>
+              </div>
+            </div>
+          </details>
+        </section>
+
+      <section id="links" class="guide-block">
+        <h2 class="section-title">Manuals &amp; links</h2>
+        <div class="gold-bar gold-bar--section"></div>
+        <div class="grid grid--280">
+          <div class="card links-card">
+            <h3>Our equipment</h3>
+            <ul class="links-list">
+              <li><a class="link" href="#">[IRON MODEL] manual</a></li>
+              <li><a class="link" href="#">[EXTRACTION FAN MODEL] manual</a></li>
+            </ul>
+          </div>
+          <div class="card links-card">
+            <h3>Learn more</h3>
+            <ul class="links-list">
+              <li><a class="link" href="https://learn.adafruit.com/adafruit-guide-excellent-soldering">Adafruit Guide to Excellent Soldering</a></li>
+              <li><a class="link" href="https://learn.sparkfun.com/tutorials/how-to-solder-through-hole-soldering">SparkFun: How to Solder (through-hole)</a></li>
+              <li><a class="link" href="#">[VIDEO LINK] Soldering basics video</a></li>
+            </ul>
+          </div>
+          <div class="card links-card">
+            <h3>Other guides</h3>
+            <ul class="links-list">
+              <li><a class="link" href="guide-3d-printing.html">3D printing on the X1E and H2S</a></li>
+              <li><a class="link" href="guides.html">All guides</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <nav class="guide-pager" aria-label="Guide navigation">
+        <a class="card" href="guide-3d-printing.html">&larr; Previous guide: 3D printing</a>
+        <a class="card" href="guides.html">All guides</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p class="site-footer__note">SCI '65 Maker Space. Made by students, for students.</p>
+      <div class="site-footer__links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="guides.html">Guides</a>
+        <a href="projects.html">Projects</a>
+        <a href="supervisors.html">Supervisors</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
