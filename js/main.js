@@ -69,3 +69,50 @@
     if (t) t.scrollIntoView();
   }
 })();
+
+// Photo lightbox: click or press Enter/Space on any photo frame with an image to view it full size.
+(function () {
+  var frames = Array.prototype.slice.call(document.querySelectorAll('.ph')).filter(function (f) {
+    return f.querySelector('img');
+  });
+  if (!frames.length) return;
+
+  var dlg = document.createElement('dialog');
+  dlg.className = 'lightbox';
+  dlg.innerHTML = '<img class="lightbox__img" alt=""><p class="lightbox__cap"></p>' +
+    '<button type="button" class="lightbox__close" aria-label="Close">&times;</button>';
+  document.body.appendChild(dlg);
+  var big = dlg.querySelector('img');
+  var cap = dlg.querySelector('p');
+  var opener = null;
+
+  function open(frame) {
+    var img = frame.querySelector('img');
+    opener = frame;
+    big.src = img.getAttribute('data-full') || img.currentSrc || img.src;
+    big.alt = img.alt;
+    cap.textContent = img.alt;
+    document.documentElement.classList.add('lightbox-open');
+    dlg.showModal();
+  }
+
+  frames.forEach(function (f) {
+    var alt = f.querySelector('img').alt;
+    f.setAttribute('data-zoom', '');
+    f.tabIndex = 0;
+    f.setAttribute('role', 'button');
+    f.setAttribute('aria-label', 'View full size: ' + alt);
+    f.addEventListener('click', function () { open(f); });
+    f.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(f); }
+    });
+  });
+
+  dlg.addEventListener('click', function (e) {
+    if (e.target !== big) dlg.close();
+  });
+  dlg.addEventListener('close', function () {
+    document.documentElement.classList.remove('lightbox-open');
+    if (opener) opener.focus();
+  });
+})();

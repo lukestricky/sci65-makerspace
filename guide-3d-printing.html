@@ -54,59 +54,54 @@
     </div>
 
     <div class="guide-layout">
-      <div class="guide-main">
 
-        <section id="before" class="panel panel--gold-top panel--tight rv">
-          <h2 class="callout-title">Before you start</h2>
-          <ul class="callout-list">
-            <li>Complete the 3D printer induction with a PACE supervisor.</li>
-            <li>Bring your model as an STL, 3MF or STEP file.</li>
-            <li>There is no booking: printers are first come, first served. Check a printer is free.</li>
-            <li>You do not need your own card or drive. Each printer keeps its microSD card (X1E) or USB drive (H2S), and card readers hang on the wall behind the printers.</li>
-          </ul>
-        </section>
-        <div class="step-toolbar">
-          <p class="step-toolbar__hint">Tap a step to open it.</p>
-          <button type="button" class="btn-toggle-all" aria-pressed="false">Expand all</button>
-        </div>
+      <section id="before" class="panel panel--gold-top panel--tight rv">
+        <h2 class="callout-title">Before you start</h2>
+        <ul class="callout-list">
+          <li>Complete the 3D printer induction with a PACE supervisor.</li>
+          <li>Bring your model as an STL, 3MF or STEP file.</li>
+          <li>No booking: printers are first come, first served.</li>
+          <li>The microSD card or USB drive stays with its printer. Card readers hang on the wall behind the printers.</li>
+        </ul>
+      </section>
+      <div class="step-toolbar">
+        <p class="step-toolbar__hint">Tap a step to open it.</p>
+        <button type="button" class="btn-toggle-all" aria-pressed="false">Expand all</button>
+      </div>
 
-        <section id="printers" class="guide-block">
-          <details class="card step-toggle rv">
-            <summary>
-              <div class="step__num" aria-hidden="true">0</div>
-              <h2 class="step__title">Our printers</h2>
-              <svg class="step-toggle__chev" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-            </summary>
-            <div class="step-toggle__body">
-              <div class="step__content">
-                <div class="printer-cards">
-                  <div class="printer-card">
-                    <figure class="ph ph--16x9"><span>Photo: X1E</span></figure>
-                    <h3>Bambu Lab X1E (×4)</h3>
-                    <ul class="step-list">
-                      <li>Files go in on a <strong>microSD card</strong> (FAT32).</li>
-                      <li>The slot is on the right-hand side of the touchscreen.</li>
-                      <li>Printing over the network is not set up, so always use the microSD card.</li>
-                    </ul>
-                  </div>
-                  <div class="printer-card">
-                    <figure class="ph ph--16x9"><span>Photo: H2S</span></figure>
-                    <h3>Bambu Lab H2S (×1)</h3>
-                    <ul class="step-list">
-                      <li>Files go in on a <strong>USB flash drive</strong> (FAT32 or exFAT).</li>
-                      <li>Plug it straight into the printer's USB-A port, not through a card reader.</li>
-                      <li>Without a USB drive, timelapse recording isn't available.</li>
-                    </ul>
-                  </div>
+      <section id="printers" class="guide-block">
+        <details class="card step-toggle rv">
+          <summary>
+            <div class="step__num" aria-hidden="true">0</div>
+            <h2 class="step__title">Our printers</h2>
+            <svg class="step-toggle__chev" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="step-toggle__body">
+            <div class="step__content">
+              <div class="printer-cards">
+                <div class="printer-card">
+                  <figure class="ph ph--4x3"><span>Photo: X1E</span></figure>
+                  <h3>Bambu Lab X1E (×4)</h3>
+                  <ul class="step-list">
+                    <li>Files go in on a <strong>microSD card</strong>.</li>
+                    <li>The slot is right of the screen.</li>
+                    <li>No network printing.</li>
+                  </ul>
                 </div>
-                <p class="note">Every printer has an AMS (automatic material system) that holds up to 4 spools and switches between them.</p>
+                <div class="printer-card">
+                  <figure class="ph ph--4x3"><span>Photo: H2S</span></figure>
+                  <h3>Bambu Lab H2S (×1)</h3>
+                  <ul class="step-list">
+                    <li>Files go in on a <strong>USB drive</strong>.</li>
+                    <li>The drive plugs into your computer.</li>
+                  </ul>
+                </div>
               </div>
+              <p class="note">Every printer has an AMS that holds up to 4 spools.</p>
             </div>
-          </details>
-        </section>
-
-
-
+          </div>
+        </details>
+      </section>
 
         <section id="studio-setup" class="guide-block">
           <details class="card step-toggle rv">
@@ -117,96 +112,89 @@
             </summary>
             <div class="step-toggle__body">
               <div class="step__content">
-                <ol class="step-list"><li>Download Bambu Studio from <a class="link" href="https://bambulab.com/en/download/studio">bambulab.com</a> for Windows or macOS and install it.</li><li>On first launch you can sign in to a Bambu account or skip. You do not need an account for SD or USB printing.</li><li>In the printer setup, choose <strong>Bambu Lab X1E</strong> and <strong>Bambu Lab H2S</strong>, and the <strong>0.4 mm</strong> nozzle. All our printers use 0.4 mm nozzles.</li><li>Keep the default Bambu filament presets for the filaments we stock.</li></ol>
+                <ol class="step-list"><li>Install Bambu Studio from <a class="link" href="https://bambulab.com/en/download/studio">bambulab.com</a>.</li><li>Skip the account sign-in. You don't need one.</li><li>Add <strong>Bambu Lab X1E</strong> and <strong>Bambu Lab H2S</strong>.</li><li>Choose the <strong>0.4 mm</strong> nozzle.</li></ol>
               </div>
-            <div class="step__media">
-              <figure class="ph ph--16x9"><span>Photo: Bambu Studio printer setup screen</span></figure>
-              <p class="step__more"><a class="link" href="https://wiki.bambulab.com/en/software/bambu-studio/studio-quick-start">More on the Bambu Lab Wiki</a></p>
-            </div>
+              <div class="step__media">
+                <figure class="ph ph--16x9"><span>Photo: Bambu Studio printer setup screen</span></figure>
+              </div>
             </div>
           </details>
         </section>
-
 
         <section id="slice" class="guide-block">
           <details class="card step-toggle rv">
             <summary>
               <div class="step__num" aria-hidden="true">2</div>
-              <h2 class="step__title">Prepare and slice your model</h2>
+              <h2 class="step__title">Slice your model</h2>
               <svg class="step-toggle__chev" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
             </summary>
             <div class="step-toggle__body">
               <div class="step__content">
-                <ol class="step-list"><li>Import your model with the toolbar import button, or drag the file in. The formats .3mf, .stl, .step and .obj work.</li><li>In the left panel pick the <strong>Printer</strong> preset for the printer you will use (X1E or H2S). A file sliced for one model will not print on the other.</li><li>Pick the <strong>plate type</strong> on your printer. Most have a <strong>Textured PEI Plate</strong>; a few have a <strong>Smooth PEI Plate</strong>.</li><li>Pick the <strong>Filament</strong> and a process preset such as "0.20mm Standard".</li><li>Use Auto orient and Arrange to place your parts.</li><li>Turn on supports if parts overhang.</li><li>Click <strong>Slice plate</strong> (Slice all for several plates).</li><li>Check the preview for print time and filament use.</li></ol><p class="note"><strong>Tip:</strong> put your name in the file name so others know it is yours.</p>
+                <ol class="step-list"><li>Drag your model into Bambu Studio.</li><li>Pick the printer (X1E or H2S), plate and filament.</li><li>Turn on supports if parts overhang.</li><li>Click <strong>Slice plate</strong> and check the preview.</li></ol>
+                <p class="note">Slice for the printer you'll use. X1E files won't run on the H2S. Most plates are <strong>Textured PEI</strong>; a few are <strong>Smooth PEI</strong>.</p>
               </div>
-            <div class="step__media">
-              <figure class="ph ph--16x9"><span>Photo: sliced model in the Bambu Studio preview</span></figure>
-              <p class="step__more"><a class="link" href="https://wiki.bambulab.com/en/software/bambu-studio/studio-quick-start">More on the Bambu Lab Wiki</a></p>
-            </div>
+              <div class="step__media">
+                <figure class="ph ph--16x9"><span>Photo: sliced model in the Bambu Studio preview</span></figure>
+              </div>
             </div>
           </details>
         </section>
-
 
         <section id="export" class="guide-block">
           <details class="card step-toggle rv">
             <summary>
               <div class="step__num" aria-hidden="true">3</div>
-              <h2 class="step__title">Export to a microSD card or USB drive</h2>
+              <h2 class="step__title">Export to card or drive</h2>
               <svg class="step-toggle__chev" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
             </summary>
             <div class="step-toggle__body">
               <div class="step__content">
-                <ol class="step-list"><li>In Bambu Studio open the arrow next to <strong>Print plate</strong>.</li><li>Choose <strong>Export plate sliced file</strong>, or <strong>Export all sliced file</strong> for multi-plate projects. This saves a <code>.gcode.3mf</code> file.</li><li>Take the microSD card out of the X1E and put it in one of the card readers on the wall behind the printers, then plug the reader into your computer. For the H2S, take its USB drive out and plug it into your computer.</li><li>Save the file to the card or drive.</li><li>Eject it safely, then put it back in the printer.</li></ol><p class="note note--warn"><strong>Warning:</strong> the file must be sliced for the same printer model it is printed on.</p><p class="note"><strong>Card:</strong> use FAT32, Class 10 / U1 or better.</p>
+                <ol class="step-list"><li>Click the arrow next to <strong>Print plate</strong>.</li><li>Choose <strong>Export plate sliced file</strong>.</li><li>X1E: put the microSD card in a wall reader. H2S: plug the USB drive into your computer.</li><li>Save the file, eject, and return the card or drive to the printer.</li></ol>
               </div>
-            <div class="step__media">
-              <figure class="ph ph--16x9"><span>Photo: our X1E microSD slot</span></figure>
-              <p class="step__more"><a class="link" href="https://wiki.bambulab.com/en/general/micro-sd-faq">More on the Bambu Lab Wiki</a></p>
-            </div>
+              <div class="step__media">
+                <figure class="ph ph--16x9"><span>Photo: our X1E microSD slot</span></figure>
+              </div>
             </div>
           </details>
         </section>
-
 
         <section id="filament" class="guide-block">
           <details class="card step-toggle rv">
             <summary>
               <div class="step__num" aria-hidden="true">4</div>
-              <h2 class="step__title">Load or change filament in the AMS</h2>
+              <h2 class="step__title">Load or change filament</h2>
               <svg class="step-toggle__chev" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
             </summary>
             <div class="step-toggle__body">
               <div class="step__content">
-                <ol class="step-list"><li>Open the AMS lid and put the spool in a free slot.</li><li>Push the end of the filament about 2 cm into the feeder until the AMS grips it and pulls it in.</li><li>Bambu spools are recognised automatically (RFID). For other brands, tap the slot on the screen and set the type and colour.</li></ol><p><strong>To take filament out</strong></p><ol class="step-list"><li>Tap the slot on the screen and choose <strong>Unload</strong>.</li><li>Wait for the filament to retract.</li><li>Press the feeder tab and pull the filament out.</li></ol><p class="note"><strong>Tip:</strong> always clip the loose end into the spool's hole when you remove a spool so it does not tangle.</p><p class="note">Spool too big or the wrong material for the AMS? Ask a supervisor about using the external spool holder. <a class="link" href="https://wiki.bambulab.com/en/x1/manual/replacing-filament">Replacing filament on the Wiki</a></p>
+                <ol class="step-list"><li>Open the AMS lid and set the spool in a free slot.</li><li>Push the filament about 2 cm in until the AMS grips it.</li><li>Bambu spools are detected. For others, set type and colour on the screen.</li><li>To remove: tap <strong>Unload</strong> on the screen, press the feeder tab, pull.</li></ol>
+                <p class="note">Spool too big for the AMS? Ask a supervisor about the external spool holder.</p>
               </div>
-            <div class="step__media">
-              <figure class="ph ph--16x9"><span>Photo: spool loaded in the AMS</span></figure>
-              <p class="step__more"><a class="link" href="https://wiki.bambulab.com/en/x1/manual/ams-setup-and-filament-loading">More on the Bambu Lab Wiki</a></p>
-            </div>
+              <div class="step__media">
+                <figure class="ph ph--16x9"><span>Photo: spool loaded in the AMS</span></figure>
+              </div>
             </div>
           </details>
         </section>
-
 
         <section id="respool" class="guide-block">
           <details class="card step-toggle rv">
             <summary>
               <div class="step__num" aria-hidden="true">5</div>
-              <h2 class="step__title">Respool a refill onto a reusable spool</h2>
+              <h2 class="step__title">Respool a refill</h2>
               <svg class="step-toggle__chev" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
             </summary>
             <div class="step-toggle__body">
               <div class="step__content">
-                <p class="step__text">Bambu refills come without a spool.</p><ol class="step-list"><li>Unpack the refill but leave any clear strap on for now.</li><li>Twist the reusable spool counter-clockwise to split it into its wide and narrow halves.</li><li>Seat the refill on the wide half. Line the notch in the cardboard core up with the clip.</li><li>Put the narrow half back on and twist clockwise until it clicks.</li><li>Peel back the strap only near the filament end. Push that end through the hole on the spool, then remove the rest of the strap.</li><li>Press the coil edges to close any gaps so it cannot tangle.</li><li>Swap the old label for the new one.</li></ol><p class="note"><strong>Note:</strong> the standard reusable spool is for PLA and PETG. High-temperature materials need the high-temp spool.</p>
+                <ol class="step-list"><li>Twist the reusable spool counter-clockwise to split it.</li><li>Seat the refill on the wide half, notch on the clip.</li><li>Add the narrow half and twist clockwise until it clicks.</li><li>Thread the filament end through the spool hole, then remove the strap.</li><li>Swap in the new label.</li></ol>
+                <p class="note">The standard reusable spool is for PLA and PETG only.</p>
               </div>
-            <div class="step__media">
-              <figure class="ph ph--16x9"><span>Photo: refill and reusable spool halves</span></figure>
-              <p class="step__more"><a class="link" href="https://wiki.bambulab.com/en/general/swaping-new-filament-with-bambu-reusable-spool">More on the Bambu Lab Wiki</a></p>
-            </div>
+              <div class="step__media">
+                <figure class="ph ph--16x9"><span>Photo: refill and reusable spool halves</span></figure>
+              </div>
             </div>
           </details>
         </section>
-
 
         <section id="plate" class="guide-block">
           <details class="card step-toggle rv">
@@ -217,42 +205,39 @@
             </summary>
             <div class="step-toggle__body">
               <div class="step__content">
-                <ol class="step-list"><li>Start with clean hands. Do not touch the print surface.</li><li>For a quick clean between prints, let the plate cool. Wipe it with <strong>isopropyl alcohol (IPA)</strong> on a lint-free cloth or paper towel.</li><li>For the <strong>textured PEI plate</strong>, Bambu recommends washing with warm water and dish soap, rinsing, and drying fully. IPA alone can spread finger oils around. Do this when prints stop sticking.</li><li>Put the plate back aligned with the rear pins.</li></ol><p class="note note--warn"><strong>Warning:</strong> never use acetone. It damages PEI.</p>
+                <ol class="step-list"><li>Let the plate cool. Don't touch the print surface.</li><li>Quick clean: wipe with isopropyl alcohol (IPA).</li><li>If prints won't stick: wash textured PEI with dish soap and warm water.</li><li>Dry fully and put the plate back on the rear pins.</li></ol>
+                <p class="note note--warn"><strong>Never</strong> use acetone. It damages PEI.</p>
               </div>
-            <div class="step__media">
-              <figure class="ph ph--16x9"><span>Photo: wiping the build plate</span></figure>
-              <p class="step__more"><a class="link" href="https://wiki.bambulab.com/en/filament-acc/acc/pei-plate-clean-guide">More on the Bambu Lab Wiki</a></p>
-            </div>
+              <div class="step__media">
+                <figure class="ph ph--16x9"><span>Photo: wiping the build plate</span></figure>
+              </div>
             </div>
           </details>
         </section>
-
 
         <section id="start" class="guide-block">
           <details class="card step-toggle rv">
             <summary>
               <div class="step__num" aria-hidden="true">7</div>
-              <h2 class="step__title">Start the print on the printer</h2>
+              <h2 class="step__title">Start the print</h2>
               <svg class="step-toggle__chev" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
             </summary>
             <div class="step-toggle__body">
               <div class="step__content">
-                <ol class="step-list"><li>Check the microSD card (X1E) or USB drive (H2S) is back in the printer.</li><li>On the touchscreen tap <strong>Print Files</strong>.</li><li>Choose the <strong>SD Card</strong> tab (X1E) or the USB / external storage tab (H2S) and pick your file.</li><li>Check the filament mapping: which AMS slot each colour uses. Change it if needed. A file cannot start if the loaded filament type does not match.</li><li>Set the options below, then tap <strong>Print</strong>.</li><li>Stay for the first layer. If it is not sticking, stop the print and clean the plate.</li></ol><dl class="opt-list">
-                  <dt>Bed leveling</dt><dd>Measures the plate so the first layer is even. Leave on.</dd>
-                  <dt>Flow dynamics calibration</dt><dd>Prints a short test line to tune the first filament. Turn on for a new or unfamiliar filament.</dd>
-                  <dt>Timelapse</dt><dd>Records a video of the print. Needs free space on the card or drive. Leave off unless you want it.</dd>
-                  <dt>Use AMS</dt><dd>Feed from the AMS. Leave on.</dd>
+                <ol class="step-list"><li>Check the card or drive is in the printer.</li><li>Tap <strong>Print Files</strong>, then the <strong>SD Card</strong> or USB tab.</li><li>Pick your file and check the filament mapping.</li><li>Set the options below and tap <strong>Print</strong>.</li><li>Watch the first layer. Stop and clean the plate if it won't stick.</li></ol>
+                <dl class="opt-list">
+                  <dt>Bed leveling</dt><dd>On</dd>
+                  <dt>Flow dynamics calibration</dt><dd>On for new filament</dd>
+                  <dt>Timelapse</dt><dd>Off unless wanted</dd>
+                  <dt>Use AMS</dt><dd>On</dd>
                 </dl>
-                <p class="note">Option names can vary slightly between firmware versions.</p>
               </div>
-            <div class="step__media">
-              <figure class="ph ph--16x9"><span>Photo: Print Files screen on the printer</span></figure>
-              <p class="step__more"><a class="link" href="https://wiki.bambulab.com/en/x1/manual/screen-operation">X1E screen operation on the Wiki</a></p><p class="step__more"><a class="link" href="https://wiki.bambulab.com/en/h2s/manual/screen-operation">H2S screen operation on the Wiki</a></p>
-            </div>
+              <div class="step__media">
+                <figure class="ph ph--16x9"><span>Photo: Print Files screen on the printer</span></figure>
+              </div>
             </div>
           </details>
         </section>
-
 
         <section id="finish" class="guide-block">
           <details class="card step-toggle rv">
@@ -263,51 +248,55 @@
             </summary>
             <div class="step-toggle__body">
               <div class="step__content">
-                <ol class="step-list"><li>Wait for the plate to cool.</li><li>Lift the plate off and flex it gently to pop the print free.</li><li>Clear scraps and purge waste.</li><li>Put the plate back on the pins.</li><li>Leave the card or drive in the printer for the next person.</li><li>Log any problems on [ISSUE LOG].</li></ol>
+                <ol class="step-list"><li>Let the plate cool.</li><li>Flex the plate to release the print.</li><li>Clear scraps and put the plate back on the pins.</li><li>Leave the card or drive in the printer.</li><li>Report problems on [ISSUE LOG].</li></ol>
               </div>
-            <div class="step__media">
-              <figure class="ph ph--16x9"><span>Photo: flexing the plate to release a print</span></figure>
-              <p class="step__more"><a class="link" href="https://wiki.bambulab.com/en/home">More on the Bambu Lab Wiki</a></p>
-            </div>
+              <div class="step__media">
+                <figure class="ph ph--16x9"><span>Photo: flexing the plate to release a print</span></figure>
+              </div>
             </div>
           </details>
         </section>
 
-
-        <nav class="guide-pager" aria-label="Guide navigation">
-          <a class="card" href="guides.html">&larr; All guides</a>
-          <a class="card" href="#">Next guide: Soldering basics &rarr;</a>
-        </nav>
-      </div>
-
-      <aside class="guide-side">
-        <div class="panel side-card">
-          <h2>On this page</h2>
-          <nav aria-label="On this page">
-            <a class="link" href="#printers">Our printers</a>
-            <a class="link" href="#before">Before you start</a>
-            <a class="link" href="#studio-setup">Set up Bambu Studio</a>
-            <a class="link" href="#slice">Prepare and slice</a>
-            <a class="link" href="#export">Export to card or drive</a>
-            <a class="link" href="#filament">Load or change filament</a>
-            <a class="link" href="#respool">Respool a refill</a>
-            <a class="link" href="#plate">Clean the build plate</a>
-            <a class="link" href="#start">Start the print</a>
-            <a class="link" href="#finish">Remove and tidy up</a>
-          </nav>
+      <section id="links" class="guide-block">
+        <h2 class="section-title">Manuals &amp; links</h2>
+        <div class="gold-bar gold-bar--section"></div>
+        <div class="grid grid--280">
+          <div class="card links-card">
+            <h3>Printer manuals</h3>
+            <ul class="links-list">
+              <li><a class="link" href="https://wiki.bambulab.com/en/x1/manual">X1 series manuals (covers X1E)</a></li>
+              <li><a class="link" href="https://wiki.bambulab.com/en/x1/manual/x1e-faq">X1E FAQ</a></li>
+              <li><a class="link" href="https://wiki.bambulab.com/en/h2s/manual/h2s-intro">H2S introduction</a></li>
+              <li><a class="link" href="https://wiki.bambulab.com/en/h2s/manual/h2s-first-print">H2S first print</a></li>
+              <li><a class="link" href="https://wiki.bambulab.com/en/x1/manual/screen-operation">X1 screen operation</a></li>
+              <li><a class="link" href="https://wiki.bambulab.com/en/h2s/manual/screen-operation">H2S screen operation</a></li>
+            </ul>
+          </div>
+          <div class="card links-card">
+            <h3>Bambu Studio</h3>
+            <ul class="links-list">
+              <li><a class="link" href="https://bambulab.com/en/download/studio">Download Bambu Studio</a></li>
+              <li><a class="link" href="https://wiki.bambulab.com/en/software/bambu-studio/studio-quick-start">Bambu Studio quick start</a></li>
+              <li><a class="link" href="https://wiki.bambulab.com/en/general/micro-sd-faq">microSD card FAQ</a></li>
+            </ul>
+          </div>
+          <div class="card links-card">
+            <h3>Filament &amp; plates</h3>
+            <ul class="links-list">
+              <li><a class="link" href="https://wiki.bambulab.com/en/x1/manual/ams-setup-and-filament-loading">AMS loading</a></li>
+              <li><a class="link" href="https://wiki.bambulab.com/en/x1/manual/replacing-filament">Replacing filament</a></li>
+              <li><a class="link" href="https://wiki.bambulab.com/en/general/swaping-new-filament-with-bambu-reusable-spool">Reusable spool refills</a></li>
+              <li><a class="link" href="https://wiki.bambulab.com/en/filament-acc/acc/pei-plate-clean-guide">PEI plate cleaning</a></li>
+              <li><a class="link" href="https://wiki.bambulab.com/en/home">Bambu Lab Wiki home</a></li>
+            </ul>
+          </div>
         </div>
-        <div class="panel side-card">
-          <h2>Manuals &amp; links</h2>
-          <nav aria-label="Manuals and links">
-            <a class="link" href="https://wiki.bambulab.com/en/home">Bambu Lab Wiki home</a>
-            <a class="link" href="https://wiki.bambulab.com/en/x1/manual">X1 series manuals (covers X1E)</a>
-            <a class="link" href="https://wiki.bambulab.com/en/x1/manual/x1e-faq">X1E FAQ</a>
-            <a class="link" href="https://wiki.bambulab.com/en/h2s/manual/h2s-intro">H2S introduction</a>
-            <a class="link" href="https://wiki.bambulab.com/en/h2s/manual/h2s-first-print">H2S first print</a>
-            <a class="link" href="https://bambulab.com/en/download/studio">Download Bambu Studio</a>
-          </nav>
-        </div>
-      </aside>
+      </section>
+
+      <nav class="guide-pager" aria-label="Guide navigation">
+        <a class="card" href="guides.html">&larr; All guides</a>
+        <a class="card" href="#">Next guide: Soldering basics &rarr;</a>
+      </nav>
     </div>
   </main>
 
