@@ -650,6 +650,7 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; 
 .step-toggle summary .step__title { margin: 0; flex: 1 1 auto; }
 .step-toggle__chev { flex: none; color: var(--navy); transition: transform .25s ease; }
 .step-toggle[open] .step-toggle__chev { transform: rotate(180deg); }
+.step-toggle[open] summary { margin-bottom: 16px; }
 .step-toggle__body {
   display: grid;
   grid-template-columns: 1fr 1fr;
