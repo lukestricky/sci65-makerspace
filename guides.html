@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guides — SCI '65 Maker Space</title>
+  <meta name="description" content="How-to guides and equipment manuals for every tool in the SCI '65 Maker Space.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <div class="topbar">
+    <nav class="nav" aria-label="Main">
+      <a class="nav__brand" href="index.html">
+        <figure class="ph ph--logo"><span>Logo</span></figure>
+        <span>SCI '65 Maker Space</span>
+      </a>
+      <div class="nav__links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="guides.html" aria-current="page">Guides</a>
+        <a href="projects.html">Projects</a>
+        <a href="supervisors.html">Supervisors</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </div>
+  <div class="gold-strip"></div>
+
+  <main>
+    <header class="page-header">
+      <div class="container">
+        <p class="eyebrow anim-1">Guides</p>
+        <h1 class="page-title anim-2">Guides &amp; equipment</h1>
+        <p class="lead anim-3">How-tos to get you started safely, and manuals for every tool.</p>
+        <div class="gold-bar anim-4"></div>
+      </div>
+    </header>
+
+    <!-- How-to tabs -->
+    <section class="section pt-72 pb-24">
+      <h2 class="section-title">How-to guides</h2>
+    <div class="gold-bar gold-bar--section"></div>
+      <div class="tabs" role="tablist" aria-label="How-to guides">
+        <button type="button" class="tab" role="tab" id="tab-print" aria-selected="true" aria-controls="panel-print">3D printing</button>
+        <button type="button" class="tab" role="tab" id="tab-solder" aria-selected="false" aria-controls="panel-solder" tabindex="-1">Soldering</button>
+        <button type="button" class="tab" role="tab" id="tab-safety" aria-selected="false" aria-controls="panel-safety" tabindex="-1">Safety</button>
+      </div>
+      <div class="panel panel--32 tab-panels">
+
+        <div class="guide-split fade-in" role="tabpanel" id="panel-print" aria-labelledby="tab-print">
+          <div class="guide-split__text">
+            <h3>3D printing how-to</h3>
+            <ol class="guide-list">
+              <li>Prepare your model.</li>
+              <li>Slice it in Bambu Studio.</li>
+              <li>Load the filament.</li>
+              <li>Start the print.</li>
+              <li>Remove the part and clean up.</li>
+            </ol>
+            <a class="link" href="https://wiki.bambulab.com/en/home">Bambu Lab Wiki (external)</a>
+            <div class="guide-actions"><a class="btn btn--navy" href="guide-3d-printing.html">Open full guide</a></div>
+          </div>
+          <div class="guide-split__media">
+            <figure class="ph ph--16x10 ph--round-8"><span>3D printing guide photo</span></figure>
+          </div>
+        </div>
+
+        <div class="guide-split fade-in" role="tabpanel" id="panel-solder" aria-labelledby="tab-solder" hidden>
+          <div class="guide-split__text">
+            <h3>Soldering basics</h3>
+            <div class="guide-cols">
+              <div>
+                <h4>Tips &amp; tricks</h4>
+                <ul class="guide-list">
+                  <li>Tin the tip.</li>
+                  <li>Heat the pad and lead, not the solder.</li>
+                  <li>About 3 seconds per joint.</li>
+                  <li>Clean the tip with brass wool.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Resources</h4>
+                <div class="link-list">
+                  <a class="link" href="#">[VIDEO LINK] Soldering basics video</a>
+                  <a class="link" href="#">[RESOURCE LINK] Soldering reference</a>
+                </div>
+              </div>
+            </div>
+            <a class="link" href="#">Open full guide</a>
+          </div>
+          <div class="guide-split__media">
+            <figure class="ph ph--16x10 ph--round-8"><span>Soldering guide photo</span></figure>
+          </div>
+        </div>
+
+        <div class="guide-split fade-in" role="tabpanel" id="panel-safety" aria-labelledby="tab-safety" hidden>
+          <div class="guide-split__text">
+            <h3>Soldering safety</h3>
+            <ul class="guide-list">
+              <li>Work with good ventilation.</li>
+              <li>Wear eye protection.</li>
+              <li>Keep the hot iron in its stand.</li>
+              <li>Wash your hands after using leaded solder.</li>
+            </ul>
+            <p>Not sure about a tool? Ask a supervisor first.</p>
+            <a class="link" href="#">Open full guide</a>
+          </div>
+          <div class="guide-split__media">
+            <figure class="ph ph--16x10 ph--round-8"><span>Safety guide photo</span></figure>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Equipment cards -->
+    <section class="section pt-56 pb-112">
+      <h2 class="section-title">Equipment &amp; manuals</h2>
+    <div class="gold-bar gold-bar--section"></div>
+      <div class="grid grid--280">
+
+          <div class="card card--equipment rv">
+            <figure class="ph ph--4x3"><span>Equipment photo</span></figure>
+            <h3 class="card-title card-title--md">3D printers</h3>
+            <p class="card-text">Bambu Lab. [MODEL], [QTY]</p>
+            <a class="link" href="#">Manual</a>
+          </div>
+
+          <div class="card card--equipment rv">
+            <figure class="ph ph--4x3"><span>Equipment photo</span></figure>
+            <h3 class="card-title card-title--md">Soldering stations</h3>
+            <p class="card-text">[MODEL], [QTY]</p>
+            <a class="link" href="#">Manual</a>
+          </div>
+
+          <div class="card card--equipment rv">
+            <figure class="ph ph--4x3"><span>Equipment photo</span></figure>
+            <h3 class="card-title card-title--md">Laser cutter</h3>
+            <p class="card-text">[MODEL], [QTY]</p>
+            <a class="link" href="#">Manual</a>
+          </div>
+
+          <div class="card card--equipment rv">
+            <figure class="ph ph--4x3"><span>Equipment photo</span></figure>
+            <h3 class="card-title card-title--md">Hand &amp; power tools</h3>
+            <p class="card-text">[MODEL], [QTY]</p>
+            <a class="link" href="#">Manual</a>
+          </div>
+
+          <div class="card card--equipment rv">
+            <figure class="ph ph--4x3"><span>Equipment photo</span></figure>
+            <h3 class="card-title card-title--md">Electronics bench</h3>
+            <p class="card-text">Oscilloscope, bench PSU, multimeters. [MODEL], [QTY]</p>
+            <a class="link" href="#">Manual</a>
+          </div>
+
+          <div class="card card--equipment rv">
+            <figure class="ph ph--4x3"><span>Equipment photo</span></figure>
+            <h3 class="card-title card-title--md">Vinyl cutter</h3>
+            <p class="card-text">[MODEL], [QTY]</p>
+            <a class="link" href="#">Manual</a>
+          </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p class="site-footer__note">SCI '65 Maker Space. Made by students, for students.</p>
+      <div class="site-footer__links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="guides.html">Guides</a>
+        <a href="projects.html">Projects</a>
+        <a href="supervisors.html">Supervisors</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

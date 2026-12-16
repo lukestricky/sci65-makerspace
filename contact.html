@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — SCI '65 Maker Space</title>
+  <meta name="description" content="Where to find the SCI '65 Maker Space, when it is open, and how to suggest new equipment.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <div class="topbar">
+    <nav class="nav" aria-label="Main">
+      <a class="nav__brand" href="index.html">
+        <figure class="ph ph--logo"><span>Logo</span></figure>
+        <span>SCI '65 Maker Space</span>
+      </a>
+      <div class="nav__links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="guides.html">Guides</a>
+        <a href="projects.html">Projects</a>
+        <a href="supervisors.html">Supervisors</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </div>
+    </nav>
+  </div>
+  <div class="gold-strip"></div>
+
+  <main>
+    <header class="page-header">
+      <div class="container">
+        <p class="eyebrow anim-1">Visit</p>
+        <h1 class="page-title anim-2">Contact &amp; hours</h1>
+        <p class="lead anim-3">Where to find us, when we are open, and how to reach us.</p>
+        <div class="gold-bar anim-4"></div>
+      </div>
+    </header>
+
+    <section class="section pt-72 pb-24 rv">
+      <div class="contact-row">
+        <div class="panel">
+          <p class="contact-label">Location</p>
+          <p class="contact-place">[BUILDING, ROOM]</p>
+          <figure class="ph ph--16x9 ph--square"><span>Map</span></figure>
+          <p class="contact-email-label">Email</p>
+          <a class="link" href="#">[EMAIL]</a>
+        </div>
+        <div class="panel hours-card">
+          <table class="hours">
+            <caption>Hours of operation</caption>
+            <tbody>
+              <tr><th scope="row">Monday</th><td>[TIME]</td></tr>
+              <tr><th scope="row">Tuesday</th><td>[TIME]</td></tr>
+              <tr><th scope="row">Wednesday</th><td>[TIME]</td></tr>
+              <tr><th scope="row">Thursday</th><td>[TIME]</td></tr>
+              <tr><th scope="row">Friday</th><td>[TIME]</td></tr>
+              <tr><th scope="row">Saturday</th><td>Closed / [TIME]</td></tr>
+              <tr><th scope="row">Sunday</th><td>Closed / [TIME]</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Suggestion form -->
+    <section class="section pt-56 pb-112 rv">
+      <h2 class="section-title">Suggest equipment</h2>
+    <div class="gold-bar gold-bar--mb-20"></div>
+      <p class="form-intro">Missing a tool? Tell us what would help and why.</p>
+      <form class="suggest-form" action="[FORM ENDPOINT]" method="POST">
+        <label for="s-name">Name</label>
+        <input id="s-name" name="name" type="text" required>
+        <label for="s-email">Email</label>
+        <input id="s-email" name="email" type="email" required>
+        <label for="s-item">Equipment / item</label>
+        <input id="s-item" name="item" type="text" required>
+        <label for="s-why">Why it's useful</label>
+        <textarea id="s-why" name="reason" rows="4" required></textarea>
+        <label for="s-link">Link (optional)</label>
+        <input id="s-link" name="link" type="url">
+        <button class="btn btn--navy" type="submit">Send suggestion</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p class="site-footer__note">SCI '65 Maker Space. Made by students, for students.</p>
+      <div class="site-footer__links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="guides.html">Guides</a>
+        <a href="projects.html">Projects</a>
+        <a href="supervisors.html">Supervisors</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
