@@ -479,17 +479,7 @@ a:hover { color: var(--red); }
 /* ---------- Guide page ---------- */
 .crumbs { max-width: 1200px; margin: 0 auto; padding: 10px 24px 0; font-size: 14px; color: var(--muted); }
 
-.guide-layout {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 48px 24px 112px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 48px;
-  align-items: flex-start;
-}
-.guide-main { flex: 999 1 600px; min-width: 0; }
-.guide-side { flex: 1 1 280px; display: flex; flex-direction: column; gap: 20px; }
+.guide-layout { max-width: 1200px; margin: 0 auto; padding: 48px 24px 112px; }
 .guide-block { padding-top: 56px; }
 
 .callout-title { margin: 0 0 8px; font-weight: 700; font-size: 22px; color: var(--navy); }
@@ -510,7 +500,6 @@ a:hover { color: var(--red); }
 }
 .step__title { margin: 0 0 6px; font-weight: 700; font-size: 20px; line-height: 1.3; color: var(--navy); }
 .step__text { margin: 0; color: var(--muted); }
-.step__media { flex: 1 1 260px; }
 .video-block .ph { margin-bottom: 12px; }
 
 .guide-pager { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 48px; }
@@ -526,11 +515,6 @@ a:hover { color: var(--red); }
 }
 .guide-pager a:hover { color: var(--navy); }
 .guide-pager a:last-child { justify-content: flex-end; text-align: right; }
-
-.side-card { padding: 20px 24px; }
-.side-card h2 { margin: 0 0 6px; font-weight: 700; font-size: 18px; color: var(--navy); }
-.side-card p { margin: 0 0 4px; font-size: 16px; color: var(--muted); }
-.side-card nav { display: flex; flex-direction: column; }
 
 /* ---------- Supervisors ---------- */
 .person-name { margin: 14px 0 0; font-weight: 700; font-size: 19px; color: var(--navy); }
@@ -619,15 +603,15 @@ a:hover { color: var(--red); }
 .note { margin: 12px 0 0; padding: 12px 16px; border-left: 4px solid var(--gold); background: var(--bg); border-radius: 0 8px 8px 0; color: var(--text); font-size: 15px; }
 .note--warn { border-left-color: var(--red); }
 .note strong { color: var(--navy); }
-.printer-cards { display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 12px; }
-.printer-card { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.printer-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px; margin-bottom: 12px; }
+.printer-card { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .printer-card h3 { margin: 0; font-weight: 700; font-size: 20px; color: var(--navy); }
 .printer-card .step-list { margin: 0; }
-.opt-list { margin: 0 0 12px; display: grid; gap: 8px; color: var(--muted); }
+.opt-list { margin: 0 0 12px; display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; color: var(--muted); }
 .opt-list dt { font-weight: 700; color: var(--navy); }
-.opt-list dd { margin: 0 0 4px; }
-.step__more { margin: 10px 0 0; font-size: 15px; }
-.step__more + .step__more { margin-top: 4px; }
+.opt-list dd { margin: 0; }
+.links-card h3 { margin: 0 0 10px; font-weight: 700; font-size: 18px; color: var(--navy); }
+.links-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; }
 
 /* ---------- Collapsible guide steps ---------- */
@@ -667,14 +651,16 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; 
 .step-toggle__chev { flex: none; color: var(--navy); transition: transform .25s ease; }
 .step-toggle[open] .step-toggle__chev { transform: rotate(180deg); }
 .step-toggle__body {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-  align-items: flex-start;
-  padding: 0 24px 24px 80px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+  padding: 0 24px 24px;
 }
-.step-toggle__body > .step__content { flex: 1 1 300px; }
-.step-toggle__body > .step__media { flex: 1 1 260px; }
+.step-toggle__body > .step__content:only-child { grid-column: 1 / -1; }
+@media (max-width: 760px) {
+  .step-toggle__body { grid-template-columns: 1fr; gap: 20px; }
+}
 .step-toggle[open] .step-toggle__body { animation: step-open .3s ease both; }
 @keyframes step-open {
   from { opacity: 0; transform: translateY(-6px); }
@@ -694,6 +680,42 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; 
 }
 @media (prefers-reduced-motion: reduce) {
   .step-toggle::details-content { transition: none !important; }
+  .lightbox, .lightbox[open] { animation: none !important; }
 }
+
+/* ---------- Photo lightbox ---------- */
+.ph[data-zoom] { cursor: zoom-in; }
+.lightbox {
+  max-width: 96vw;
+  max-height: 96vh;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  overflow: visible;
+}
+.lightbox::backdrop { background: rgba(0, 36, 82, .85); }
+.lightbox[open] { animation: lightbox-in .2s ease both; }
+@keyframes lightbox-in {
+  from { opacity: 0; transform: scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+.lightbox__img { display: block; max-width: 92vw; max-height: 88vh; object-fit: contain; margin: 0 auto; border-radius: 6px; }
+.lightbox__cap { margin: 10px 0 0; font-size: 14px; text-align: center; color: var(--tint-2); }
+.lightbox__close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+html.lightbox-open { overflow: hidden; }
 .guide-block:has(> .step-toggle) { padding-top: 14px; }
 .step-toolbar + .guide-block { padding-top: 0; }
