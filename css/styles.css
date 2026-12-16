@@ -272,8 +272,6 @@ a:hover { color: var(--red); }
 }
 .cta__title { margin: 0 0 4px; font-weight: 800; font-size: 26px; color: #fff; }
 .cta__text { margin: 0; color: var(--tint-2); }
-.cta:not(.cta--row) .cta__title { font-size: 28px; margin-bottom: 8px; }
-.cta:not(.cta--row) .cta__text { margin-bottom: 20px; }
 
 .feature-bar {
   padding: 28px 32px;
@@ -498,8 +496,6 @@ a:hover { color: var(--red); }
 .callout-list { margin: 0; padding-left: 22px; color: var(--muted); }
 
 .steps { display: flex; flex-direction: column; gap: 24px; }
-.step { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
-.step__body { flex: 1 1 300px; display: flex; gap: 16px; align-items: flex-start; }
 .step__num {
   flex: none;
   width: 40px;
@@ -633,3 +629,71 @@ a:hover { color: var(--red); }
 .step__more { margin: 10px 0 0; font-size: 15px; }
 .step__more + .step__more { margin-top: 4px; }
 code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; }
+
+/* ---------- Collapsible guide steps ---------- */
+.step-toolbar { margin: 32px 0 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.step-toolbar__hint { margin: 0; color: var(--muted); font-size: 15px; }
+.btn-toggle-all {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--navy);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 16px;
+  min-height: 40px;
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+.btn-toggle-all:hover { background: var(--tint); border-color: var(--navy-2); }
+
+.step-toggle { padding: 0; overflow: hidden; }
+.step-toggle:hover { transform: none; }
+.step-toggle summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  padding: 16px 24px;
+  cursor: pointer;
+  transition: background-color .2s ease;
+}
+.step-toggle summary::-webkit-details-marker { display: none; }
+.step-toggle summary:hover { background: var(--tint); }
+.step-toggle summary:focus-visible { outline: 3px solid var(--navy-2); outline-offset: -3px; }
+.step-toggle summary .step__title { margin: 0; flex: 1 1 auto; }
+.step-toggle__chev { flex: none; color: var(--navy); transition: transform .25s ease; }
+.step-toggle[open] .step-toggle__chev { transform: rotate(180deg); }
+.step-toggle__body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+  padding: 0 24px 24px 80px;
+}
+.step-toggle__body > .step__content { flex: 1 1 300px; }
+.step-toggle__body > .step__media { flex: 1 1 260px; }
+.step-toggle[open] .step-toggle__body { animation: step-open .3s ease both; }
+@keyframes step-open {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (max-width: 600px) {
+  .step-toggle__body { padding: 0 20px 20px; }
+}
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  details.step-toggle::details-content {
+    height: 0;
+    overflow: hidden;
+    transition: height .3s ease, content-visibility .3s allow-discrete;
+  }
+  details.step-toggle[open]::details-content { height: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .step-toggle::details-content { transition: none !important; }
+}
+.guide-block:has(> .step-toggle) { padding-top: 14px; }
+.step-toolbar + .guide-block { padding-top: 0; }
