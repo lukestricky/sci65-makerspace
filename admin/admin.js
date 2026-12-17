@@ -21,6 +21,7 @@
   var publicUrl = '';
   var hoverItem = null;
   var ui = {};
+  var SIGNED_OUT = 'Signed out — sign in again';
 
   /* ---------- helpers ---------- */
 
@@ -51,6 +52,10 @@
     opts.headers = Object.assign({ Accept: 'application/json' }, opts.headers || {});
     return fetch(path, opts).then(function (res) {
       return res.json().catch(function () { return {}; }).then(function (data) {
+        if (res.status === 401 && data.error === 'signed_out') {
+          showSignedOut();
+          throw new Error(SIGNED_OUT);
+        }
         if (!res.ok) throw new Error(data.error || 'Request failed (' + res.status + ')');
         return data;
       });
@@ -64,6 +69,12 @@
   function setStatus(text, isError) {
     ui.status.textContent = text;
     ui.status.classList.toggle('is-error', !!isError);
+  }
+
+  function showSignedOut() {
+    ui.signin.href = '/login?next=' + encodeURIComponent(location.pathname + location.search);
+    ui.signin.hidden = false;
+    setStatus(SIGNED_OUT, true);
   }
 
   function updateButtons() {
@@ -616,6 +627,141 @@
       .catch(function (err) { setStatus(err.message, true); });
   }
 
+  /* ---------- admins ---------- */
+
+  function fmtDate(iso) {
+    return new Date(iso).toLocaleDateString();
+  }
+
+  function field(label, input) {
+    return h('label', { class: 'admin-field' }, [h('span', { text: label }), input]);
+  }
+
+  function passInput(name, autocomplete) {
+    return h('input', { type: 'password', class: 'admin-input', name: name, autocomplete: autocomplete, required: '' });
+  }
+
+  function showAdmins() {
+    var dlg = h('dialog', { class: 'admin-dialog admin-dialog--wide', 'aria-label': 'Admins' });
+    var lists = h('div', { class: 'admin-dialog__list', text: 'Loading…' });
+    var listErr = h('p', { class: 'admin-err', role: 'alert', hidden: '' });
+
+    var inviteEmail = h('input', { type: 'email', class: 'admin-input', name: 'email', autocomplete: 'off', required: '' });
+    var inviteErr = h('p', { class: 'admin-err', role: 'alert', hidden: '' });
+    var inviteOut = h('div', { class: 'admin-invite-out', hidden: '' });
+    var inviteBtn = h('button', { type: 'submit', class: 'admin-btn admin-btn--gold', text: 'Create invite link' });
+    var inviteForm = h('form', { class: 'admin-form' }, [
+      field('Invite an admin (email)', inviteEmail), inviteBtn, inviteErr, inviteOut,
+    ]);
+
+    var cur = passInput('current', 'current-password');
+    var next = passInput('next', 'new-password');
+    var conf = passInput('confirm', 'new-password');
+    var pwErr = h('p', { class: 'admin-err', role: 'alert', hidden: '' });
+    var pwOk = h('p', { class: 'admin-ok', role: 'status', hidden: '' });
+    var pwForm = h('form', { class: 'admin-form admin-form--bare' }, [
+      field('Current password', cur), field('New password (10+ characters)', next), field('Confirm new password', conf),
+      h('button', { type: 'submit', class: 'admin-btn admin-btn--gold', text: 'Change password' }), pwErr, pwOk,
+    ]);
+
+    function showErr(el, msg) {
+      el.textContent = msg || '';
+      el.hidden = !msg;
+    }
+
+    function render(data) {
+      lists.textContent = '';
+      lists.appendChild(h('h3', { text: 'Current admins' }));
+      data.admins.forEach(function (a) {
+        var who = a.email === email;
+        lists.appendChild(h('div', { class: 'admin-dialog__row' }, [
+          h('span', { text: a.email + (who ? ' (you)' : '') + ' · added ' + fmtDate(a.created_at) }),
+          who ? h('span') : btn('Remove', function () {
+            if (!confirm('Remove ' + a.email + '? They will be signed out and can no longer edit.')) return;
+            api('/api/admins?email=' + encodeURIComponent(a.email), { method: 'DELETE' })
+              .then(load)
+              .catch(function (err) { showErr(listErr, err.message); });
+          }),
+        ]));
+      });
+      if (data.invites.length) {
+        lists.appendChild(h('h3', { text: 'Pending invites' }));
+        data.invites.forEach(function (i) {
+          lists.appendChild(h('div', { class: 'admin-dialog__row' }, [
+            h('span', { text: i.email + ' · expires ' + new Date(i.expires_at).toLocaleString() }),
+          ]));
+        });
+      }
+    }
+
+    function load() {
+      showErr(listErr, '');
+      return api('/api/admins').then(render).catch(function (err) { lists.textContent = err.message; });
+    }
+
+    inviteForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      showErr(inviteErr, '');
+      inviteOut.hidden = true;
+      inviteBtn.disabled = true;
+      api('/api/admins/invite', jsonOpts('POST', { email: inviteEmail.value }))
+        .then(function (data) {
+          var link = h('input', { type: 'text', class: 'admin-input', readonly: '', value: data.url, 'aria-label': 'Invite link' });
+          inviteOut.textContent = '';
+          inviteOut.appendChild(h('div', { class: 'admin-copyrow' }, [
+            link,
+            btn('Copy', function (ev) {
+              link.select();
+              var b = ev.currentTarget;
+              var done = function () { b.textContent = 'Copied'; };
+              if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(data.url).then(done, function () { document.execCommand('copy'); done(); });
+              else { document.execCommand('copy'); done(); }
+            }),
+          ]));
+          inviteOut.appendChild(h('p', { class: 'admin-note', text: 'Send this link to them. It works once and expires in 48 hours.' }));
+          inviteOut.hidden = false;
+          inviteEmail.value = '';
+          return load();
+        })
+        .catch(function (err) { showErr(inviteErr, err.message); })
+        .then(function () { inviteBtn.disabled = false; });
+    });
+
+    pwForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      showErr(pwErr, '');
+      pwOk.hidden = true;
+      if (next.value !== conf.value) return showErr(pwErr, 'New passwords do not match.');
+      api('/api/password', jsonOpts('POST', { current: cur.value, next: next.value }))
+        .then(function () {
+          pwForm.reset();
+          pwOk.textContent = 'Password changed. Your other sessions were signed out.';
+          pwOk.hidden = false;
+        })
+        .catch(function (err) { showErr(pwErr, err.message); });
+    });
+
+    dlg.appendChild(h('h2', { text: 'Admins' }));
+    dlg.appendChild(lists);
+    dlg.appendChild(listErr);
+    dlg.appendChild(inviteForm);
+    dlg.appendChild(h('h3', { class: 'admin-sep', text: 'Change your password' }));
+    dlg.appendChild(pwForm);
+    dlg.appendChild(h('div', { class: 'admin-dialog__foot' }, [btn('Close', function () { dlg.close(); })]));
+    dlg.addEventListener('close', function () { dlg.remove(); });
+    document.body.appendChild(dlg);
+    dlg.showModal();
+    load();
+  }
+
+  function signOut() {
+    if (dirty && !confirm('You have unsaved changes. Sign out anyway?')) return;
+    dirty = false;
+    var form = h('form', { method: 'post', action: '/logout', class: 'admin-hidden' });
+    document.body.appendChild(form);
+    form.submit();
+  }
+
   /* ---------- toolbar ---------- */
 
   function buildUI() {
@@ -628,10 +774,13 @@
     ui.reset = btn('Reset page', resetPage);
     ui.view = h('a', { class: 'admin-btn', hidden: '', target: '_blank', rel: 'noopener', text: 'View live site' });
     ui.who = h('span', { class: 'admin-bar__who', text: 'Admin' });
+    ui.admins = btn('Admins', showAdmins);
+    ui.signout = btn('Sign out', signOut);
+    ui.signin = h('a', { class: 'admin-btn admin-btn--gold', hidden: '', target: '_blank', rel: 'noopener', text: 'Sign in' });
     ui.status = h('span', { class: 'admin-bar__status', role: 'status', 'aria-live': 'polite' });
 
     ui.bar = h('div', { class: 'admin-bar', role: 'toolbar', 'aria-label': 'Admin editor' }, [
-      ui.who, ui.edit, ui.save, ui.undo, ui.link, ui.history, ui.reset, ui.view, ui.status,
+      ui.who, ui.edit, ui.save, ui.undo, ui.link, ui.history, ui.reset, ui.view, ui.admins, ui.signout, ui.signin, ui.status,
     ]);
     ui.itemBar = h('div', { class: 'admin-itembar', hidden: '', role: 'toolbar', 'aria-label': 'Item actions' }, [
       btn('↑', function () { itemAction('up'); }, 'admin-btn--sm'),

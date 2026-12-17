@@ -1,2 +1,2 @@
-# Local dev only: treat requests from localhost as this admin when no Cloudflare Access identity is present.
+# Local dev only: treat requests from localhost as this admin without signing in.
 DEV_BYPASS_EMAIL=dev@localhost

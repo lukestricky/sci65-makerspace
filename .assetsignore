@@ -12,3 +12,4 @@ node_modules
 README.md
 .gitignore
 .assetsignore
+scripts/
