@@ -42,11 +42,44 @@ async function handle(request, env, ctx) {
   }
 
   const asset = await env.ASSETS.fetch(request);
+  if (asset.status === 404 && isGuideRequest(request, url)) {
+    const custom = await findCustomPage(env, pageKey(url.pathname));
+    if (custom) {
+      const shell = await fetchAsset(env, request, '/guide-soldering');
+      if (shell && shell.status === 200) return renderHtml(shell, env, url, isAdmin, custom);
+    }
+  }
   const type = asset.headers.get('content-type') || '';
   if (asset.status !== 200 || !type.includes('text/html')) {
     return isAdmin ? withAdminHeaders(asset) : asset;
   }
   return renderHtml(asset, env, url, isAdmin);
+}
+
+const GUIDE_PATH = /^\/guide-[a-z0-9-]+(\.html)?$/;
+const GUIDE_KEY = /^\/guide-[a-z0-9-]+$/;
+
+function isGuideRequest(request, url) {
+  return (request.method === 'GET' || request.method === 'HEAD') && GUIDE_PATH.test(url.pathname);
+}
+
+async function findCustomPage(env, key) {
+  if (!key || !GUIDE_KEY.test(key)) return null;
+  return env.DB.prepare('SELECT html, title FROM pages WHERE path = ? AND custom = 1').bind(key).first();
+}
+
+async function fetchAsset(env, request, path) {
+  let res = await env.ASSETS.fetch(new Request(new URL(path, request.url)));
+  for (let i = 0; i < 2 && res.status >= 300 && res.status < 400; i++) {
+    const loc = res.headers.get('Location');
+    if (!loc) break;
+    res = await env.ASSETS.fetch(new Request(new URL(loc, request.url)));
+  }
+  return res;
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 }
 
 function signedOut(url) {
@@ -83,13 +116,26 @@ function pageKey(input) {
   return p;
 }
 
-async function renderHtml(asset, env, url, isAdmin) {
+async function renderHtml(asset, env, url, isAdmin, custom) {
   const key = pageKey(url.pathname);
-  const row = key
-    ? await env.DB.prepare('SELECT html FROM pages WHERE path = ?').bind(key).first()
-    : null;
+  const row =
+    custom ||
+    (key ? await env.DB.prepare('SELECT html FROM pages WHERE path = ?').bind(key).first() : null);
 
   let rewriter = new HTMLRewriter();
+  if (custom) {
+    rewriter = rewriter
+      .on('title', {
+        element(el) {
+          el.setInnerContent(`${custom.title || 'Guide'} — SCI '65 Maker Space`);
+        },
+      })
+      .on('meta[name="description"]', {
+        element(el) {
+          el.remove();
+        },
+      });
+  }
   if (row) {
     rewriter = rewriter.on('main', {
       element(el) {
@@ -107,6 +153,7 @@ async function renderHtml(asset, env, url, isAdmin) {
       .on('body', {
         element(el) {
           el.setAttribute('data-admin-page', key || '/index');
+          if (custom) el.setAttribute('data-admin-custom', '1');
           el.append('<script src="/admin/admin.js" defer></script>', { html: true });
         },
       });
@@ -172,6 +219,9 @@ async function handleApi(request, env, url, session) {
   const adminRes = await handleAdminApi(request, env, url, route, method, session);
   if (adminRes) return adminRes;
 
+  if (route === '/api/guides' && method === 'POST') return createGuide(request, env, url, email);
+  if (route === '/api/guides' && method === 'DELETE') return deleteGuide(env, url, email);
+
   if (route === '/api/media' && method === 'POST') {
     const type = (request.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
     const ext = MEDIA_TYPES[type];
@@ -221,6 +271,8 @@ async function handleApi(request, env, url, session) {
     const key = pageKey(url.searchParams.get('path'));
     if (!key) return json({ error: 'Bad path' }, 400);
     if (method === 'DELETE') {
+      const existing = await env.DB.prepare('SELECT custom FROM pages WHERE path = ?').bind(key).first();
+      if (existing && existing.custom === 1) return json({ error: 'Use Delete guide for custom guides' }, 400);
       await env.DB.prepare('DELETE FROM pages WHERE path = ?').bind(key).run();
       return json({ ok: true });
     }
@@ -239,9 +291,8 @@ async function handleApi(request, env, url, session) {
   return json({ error: 'Not found' }, 404);
 }
 
-async function savePage(env, key, html, email) {
-  const now = new Date().toISOString();
-  await env.DB.batch([
+function pageStatements(env, key, html, email, now) {
+  return [
     env.DB.prepare('INSERT INTO page_versions (path, html, saved_at, saved_by) VALUES (?, ?, ?, ?)').bind(key, html, now, email),
     env.DB.prepare(
       'INSERT INTO pages (path, html, updated_at, updated_by) VALUES (?, ?, ?, ?) ' +
@@ -250,8 +301,118 @@ async function savePage(env, key, html, email) {
     env.DB.prepare(
       'DELETE FROM page_versions WHERE path = ? AND id NOT IN (SELECT id FROM page_versions WHERE path = ? ORDER BY id DESC LIMIT ?)'
     ).bind(key, key, MAX_VERSIONS),
-  ]);
+  ];
+}
+
+async function savePage(env, key, html, email) {
+  const now = new Date().toISOString();
+  await env.DB.batch(pageStatements(env, key, html, email, now));
   return now;
+}
+
+/* ---------- guides ---------- */
+
+async function assetExists(env, request, path) {
+  const res = await env.ASSETS.fetch(new Request(new URL(path, request.url), { method: 'GET' }));
+  return res.status !== 404;
+}
+
+async function currentGuidesMain(env, request) {
+  const row = await env.DB.prepare('SELECT html FROM pages WHERE path = ?').bind('/guides').first();
+  if (row) return row.html;
+  const res = await fetchAsset(env, request, '/guides.html');
+  if (!res || res.status !== 200) return null;
+  const m = /<main[^>]*>([\s\S]*)<\/main>/.exec(await res.text());
+  return m ? m[1] : null;
+}
+
+function cardHtml(key, title, summary) {
+  return (
+    `<article class="card guide-card rv" data-guide="${key}">` +
+    `<figure class="ph ph--16x10"><span>${esc(title)} guide photo</span></figure>` +
+    `<div class="guide-card__body">` +
+    `<h3 class="card-title card-title--md">${esc(title)}</h3>` +
+    `<p class="card-text">${esc(summary)}</p>` +
+    `<a class="btn btn--navy" href="${key.slice(1)}">Open guide</a>` +
+    `</div></article>`
+  );
+}
+
+async function createGuide(request, env, url, email) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: 'Invalid JSON' }, 400);
+  }
+  const title = body && typeof body.title === 'string' ? body.title.trim() : '';
+  const summary = body && typeof body.summary === 'string' ? body.summary.trim() : '';
+  if (title.length < 2 || title.length > 80) return json({ error: 'Title must be 2 to 80 characters' }, 400);
+  if (summary.length > 200) return json({ error: 'Summary must be at most 200 characters' }, 400);
+
+  const base = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50).replace(/-+$/, '');
+  if (!base) return json({ error: 'Title needs some letters or numbers' }, 400);
+
+  let key = '/guide-' + base;
+  for (let n = 2; ; n++) {
+    const taken =
+      (await env.DB.prepare('SELECT 1 AS x FROM pages WHERE path = ?').bind(key).first()) ||
+      (await assetExists(env, request, key + '.html')) ||
+      (await assetExists(env, request, key));
+    if (!taken) break;
+    key = '/guide-' + base + '-' + n;
+  }
+
+  const tpl = await env.ASSETS.fetch(new Request(new URL('/admin/guide-template.html', url)));
+  if (tpl.status !== 200) return json({ error: 'Guide template missing' }, 500);
+  const pageHtml = sanitize((await tpl.text()).replace(/\{\{(TITLE|SUMMARY)\}\}/g, (_, k) => esc(k === 'TITLE' ? title : summary)));
+
+  const now = new Date().toISOString();
+  const stmts = [
+    ...pageStatements(env, key, pageHtml, email, now),
+    env.DB.prepare('UPDATE pages SET title = ?, custom = 1 WHERE path = ?').bind(title, key),
+  ];
+
+  let cardAdded = false;
+  const guides = await currentGuidesMain(env, request);
+  if (guides !== null) {
+    const res = new HTMLRewriter()
+      .on('[data-guide-list]', {
+        element(el) {
+          cardAdded = true;
+          el.append(cardHtml(key, title, summary), { html: true });
+        },
+      })
+      .transform(new Response(guides));
+    const updated = await res.text();
+    if (cardAdded) stmts.push(...pageStatements(env, '/guides', sanitize(updated), email, now));
+  }
+
+  await env.DB.batch(stmts);
+  return json({ url: key, cardAdded });
+}
+
+async function deleteGuide(env, url, email) {
+  const key = pageKey(url.searchParams.get('path'));
+  if (!key || !GUIDE_KEY.test(key)) return json({ error: 'Bad path' }, 400);
+  const row = await env.DB.prepare('SELECT custom FROM pages WHERE path = ?').bind(key).first();
+  if (!row || row.custom !== 1) return json({ error: "Built-in guides can't be deleted here" }, 400);
+
+  const stmts = [env.DB.prepare('DELETE FROM pages WHERE path = ?').bind(key)];
+  const guides = await currentGuidesMain(env, new Request(url));
+  if (guides !== null) {
+    const updated = await new HTMLRewriter()
+      .on(`[data-guide="${key}"]`, {
+        element(el) {
+          el.remove();
+        },
+      })
+      .transform(new Response(guides))
+      .text();
+    if (updated !== guides) stmts.push(...pageStatements(env, '/guides', sanitize(updated), email, new Date().toISOString()));
+  }
+  await env.DB.batch(stmts);
+  return json({ ok: true });
 }
 
 function sanitize(html) {

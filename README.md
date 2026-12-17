@@ -12,7 +12,7 @@ A small static website for the SCI '65 Maker Space. Plain HTML, one CSS file and
 - `supervisors.html` - PACE Hours supervisors
 - `contact.html` - Contact, hours and the equipment suggestion form
 
-Styles are in `css/styles.css`. The guides tab switcher is in `js/main.js`.
+Styles are in `css/styles.css`; the collapsible guide steps and photo lightbox are in `js/main.js`.
 
 ## Preview locally
 
@@ -39,11 +39,11 @@ Search all files for `[` to find placeholders such as `[BUILDING, ROOM]` or `[TI
 
 ## Suggestion form
 
-GitHub Pages cannot process forms. Sign up for a form service (for example Formspree) or use a Google Form, then replace `[FORM ENDPOINT]` in the `action` of the form in `contact.html` with the address it gives you.
+The site does not process forms itself. Sign up for a form service (for example Formspree) or use a Google Form, then replace `[FORM ENDPOINT]` in the `action` of the form in `contact.html` with the address it gives you.
 
 ## Hosting
 
-Publish with GitHub Pages: in the repository settings, set Pages to deploy from the `main` branch, root folder. All links are relative, so the site works from a sub-path.
+The site is hosted on Cloudflare Workers. Cloudflare Workers Builds deploys both the public and admin Workers automatically on every push to `main` (deploy commands `npx wrangler deploy` and `npx wrangler deploy --env admin`). Apply new database migrations with `npx wrangler d1 migrations apply DB --remote` before merging code that needs them.
 
 ## Cloudflare hosting and admin editing
 
@@ -53,6 +53,8 @@ The site also runs on Cloudflare Workers (`worker/index.js`), with edits stored 
 - Admin site: https://sci65-makerspace-admin.sci65-makerspace.workers.dev
 
 Admins open the admin site, sign in with their email and password, then use **Edit page** in the bottom toolbar. Click text to edit it, hover items to move, duplicate or delete them, and use the photo buttons to add or replace photos. **Save** publishes the page straight away; **History** restores an earlier save; **Reset page** goes back to the HTML in this repo.
+
+On the Guides page, **+ New guide** in edit mode creates a guide page (`/guide-<name>`, from `admin/guide-template.html`) and adds its card to the list. On those custom guides, **Delete guide** removes the page and its card. On any guide page, **+ Add step** adds a step and step numbers update automatically when steps are added, moved, duplicated or deleted.
 
 Saved edits replace a page's `<main>` content, so later changes to that part of the HTML files only show on pages that have not been edited (or after **Reset page**).
 
