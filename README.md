@@ -44,3 +44,22 @@ GitHub Pages cannot process forms. Sign up for a form service (for example Forms
 ## Hosting
 
 Publish with GitHub Pages: in the repository settings, set Pages to deploy from the `main` branch, root folder. All links are relative, so the site works from a sub-path.
+
+## Cloudflare hosting and admin editing
+
+The site also runs on Cloudflare Workers (`worker/index.js`), with edits stored in a D1 database.
+
+- Public site: https://sci65-makerspace.sci65-makerspace.workers.dev
+- Admin site: https://sci65-makerspace-admin.sci65-makerspace.workers.dev (Cloudflare Access email login)
+
+Admins open the admin site, sign in with an emailed code, then use **Edit page** in the bottom toolbar. Click text to edit it, hover items to move, duplicate or delete them, and use the photo buttons to add or replace photos. **Save** publishes the page straight away; **History** restores an earlier save; **Reset page** goes back to the HTML in this repo.
+
+Saved edits replace a page's `<main>` content, so later changes to that part of the HTML files only show on pages that have not been edited (or after **Reset page**).
+
+Add or remove admins in the Cloudflare dashboard: Zero Trust → Access → Applications → the admin app → Policies.
+
+Developer commands (Node 20+):
+
+- `npx wrangler dev --env admin` — local admin site (copy `.dev.vars.example` to `.dev.vars`)
+- `npx wrangler d1 migrations apply DB --remote` — apply database migrations
+- `npx wrangler deploy && npx wrangler deploy --env admin` — deploy both sites
