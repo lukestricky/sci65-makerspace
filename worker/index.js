@@ -1,15 +1,14 @@
+import { getSession, handleAuthRoute, handleAdminApi } from './auth.js';
+
 const MAX_HTML = 1000000;
 const MAX_MEDIA = 1.9 * 1024 * 1024;
 const MAX_VERSIONS = 50;
-const JWKS_TTL_MS = 10 * 60 * 1000;
 const MEDIA_TYPES = {
   'image/jpeg': '.jpg',
   'image/png': '.png',
   'image/webp': '.webp',
   'image/gif': '.gif',
 };
-
-let jwksCache = { at: 0, host: '', keys: null };
 
 export default {
   async fetch(request, env, ctx) {
@@ -25,11 +24,13 @@ export default {
 async function handle(request, env, ctx) {
   const url = new URL(request.url);
   const isAdmin = env.ADMIN === '1';
-  let email = null;
+  let session = null;
 
   if (isAdmin) {
-    email = await getAdminEmail(request, env, ctx);
-    if (!email) return forbidden();
+    const authRes = await handleAuthRoute(request, env, url);
+    if (authRes) return authRes;
+    session = await getSession(request, env, url);
+    if (!session) return signedOut(url);
   } else if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/admin/')) {
     return new Response('Not found', { status: 404 });
   }
@@ -37,7 +38,7 @@ async function handle(request, env, ctx) {
   if (url.pathname.startsWith('/media/')) return serveMedia(request, env, ctx, url, isAdmin);
 
   if (isAdmin && url.pathname.startsWith('/api/')) {
-    return handleApi(request, env, url, email);
+    return handleApi(request, env, url, session);
   }
 
   const asset = await env.ASSETS.fetch(request);
@@ -48,11 +49,12 @@ async function handle(request, env, ctx) {
   return renderHtml(asset, env, url, isAdmin);
 }
 
-function forbidden() {
-  return new Response(
-    '<!doctype html><meta charset="utf-8"><title>Forbidden</title><p>Admin sign-in required.</p>',
-    { status: 403, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } }
-  );
+function signedOut(url) {
+  if (url.pathname.startsWith('/api/')) return json({ error: 'signed_out' }, 401);
+  return new Response(null, {
+    status: 303,
+    headers: { Location: '/login?next=' + encodeURIComponent(url.pathname + url.search), 'Cache-Control': 'no-store' },
+  });
 }
 
 function withAdminHeaders(res) {
@@ -153,7 +155,8 @@ function json(data, status = 200) {
   });
 }
 
-async function handleApi(request, env, url, email) {
+async function handleApi(request, env, url, session) {
+  const email = session.email;
   const method = request.method;
   const route = url.pathname.replace(/\/+$/, '');
 
@@ -165,6 +168,9 @@ async function handleApi(request, env, url, email) {
   if (route === '/api/me' && method === 'GET') {
     return json({ email, publicUrl: env.PUBLIC_URL || '' });
   }
+
+  const adminRes = await handleAdminApi(request, env, url, route, method, session);
+  if (adminRes) return adminRes;
 
   if (route === '/api/media' && method === 'POST') {
     const type = (request.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
@@ -259,84 +265,4 @@ function sanitize(html) {
     '$1"#"'
   );
   return out;
-}
-
-async function getAdminEmail(request, env, ctx) {
-  try {
-    const a = ctx && ctx.access;
-    const id = a && (typeof a.getIdentity === 'function' ? await a.getIdentity() : await a);
-    if (id && typeof id.email === 'string' && id.email) return id.email;
-  } catch {}
-
-  const token = request.headers.get('Cf-Access-Jwt-Assertion');
-  if (env.ACCESS_TEAM_DOMAIN && env.ACCESS_AUD && token) {
-    const email = await verifyAccessJwt(token, env).catch(() => null);
-    if (email) return email;
-  }
-
-  if (env.DEV_BYPASS_EMAIL) {
-    const host = new URL(request.url).hostname;
-    if (host === 'localhost' || host === '127.0.0.1') return env.DEV_BYPASS_EMAIL;
-  }
-  return null;
-}
-
-function b64urlToBytes(s) {
-  const b = atob(s.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(s.length / 4) * 4, '='));
-  return Uint8Array.from(b, (c) => c.charCodeAt(0));
-}
-
-function b64urlToJson(s) {
-  return JSON.parse(new TextDecoder().decode(b64urlToBytes(s)));
-}
-
-async function getJwks(host) {
-  const now = Date.now();
-  if (jwksCache.keys && jwksCache.host === host && now - jwksCache.at < JWKS_TTL_MS) return jwksCache.keys;
-  const res = await fetch(`https://${host}/cdn-cgi/access/certs`);
-  if (!res.ok) throw new Error('JWKS fetch failed');
-  const { keys } = await res.json();
-  jwksCache = { at: now, host, keys };
-  return keys;
-}
-
-async function verifyAccessJwt(token, env) {
-  const parts = token.split('.');
-  if (parts.length !== 3) return null;
-  const header = b64urlToJson(parts[0]);
-  if (header.alg !== 'RS256' || !header.kid) return null;
-
-  const host = env.ACCESS_TEAM_DOMAIN;
-  let keys = await getJwks(host);
-  let jwk = keys.find((k) => k.kid === header.kid);
-  if (!jwk) {
-    jwksCache.at = 0;
-    keys = await getJwks(host);
-    jwk = keys.find((k) => k.kid === header.kid);
-  }
-  if (!jwk) return null;
-
-  const key = await crypto.subtle.importKey(
-    'jwk',
-    jwk,
-    { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' },
-    false,
-    ['verify']
-  );
-  const ok = await crypto.subtle.verify(
-    'RSASSA-PKCS1-v1_5',
-    key,
-    b64urlToBytes(parts[2]),
-    new TextEncoder().encode(parts[0] + '.' + parts[1])
-  );
-  if (!ok) return null;
-
-  const p = b64urlToJson(parts[1]);
-  const now = Math.floor(Date.now() / 1000);
-  if (p.iss !== `https://${host}`) return null;
-  const aud = Array.isArray(p.aud) ? p.aud : [p.aud];
-  if (!aud.includes(env.ACCESS_AUD)) return null;
-  if (typeof p.exp !== 'number' || p.exp <= now) return null;
-  if (typeof p.nbf === 'number' && p.nbf > now) return null;
-  return typeof p.email === 'string' && p.email ? p.email : null;
 }

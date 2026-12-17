@@ -50,13 +50,13 @@ Publish with GitHub Pages: in the repository settings, set Pages to deploy from 
 The site also runs on Cloudflare Workers (`worker/index.js`), with edits stored in a D1 database.
 
 - Public site: https://sci65-makerspace.sci65-makerspace.workers.dev
-- Admin site: https://sci65-makerspace-admin.sci65-makerspace.workers.dev (Cloudflare Access email login)
+- Admin site: https://sci65-makerspace-admin.sci65-makerspace.workers.dev
 
-Admins open the admin site, sign in with an emailed code, then use **Edit page** in the bottom toolbar. Click text to edit it, hover items to move, duplicate or delete them, and use the photo buttons to add or replace photos. **Save** publishes the page straight away; **History** restores an earlier save; **Reset page** goes back to the HTML in this repo.
+Admins open the admin site, sign in with their email and password, then use **Edit page** in the bottom toolbar. Click text to edit it, hover items to move, duplicate or delete them, and use the photo buttons to add or replace photos. **Save** publishes the page straight away; **History** restores an earlier save; **Reset page** goes back to the HTML in this repo.
 
 Saved edits replace a page's `<main>` content, so later changes to that part of the HTML files only show on pages that have not been edited (or after **Reset page**).
 
-Add or remove admins in the Cloudflare dashboard: Zero Trust → Access → Applications → the admin app → Policies.
+Add admins with the **Admins** button in the toolbar: it creates an invite link (one use, valid 48 hours) to send to the new admin, who sets their own password. The same dialog removes admins and changes your password. The first admin is created from a terminal: `node scripts/create-invite.mjs <email> <adminOrigin>` prints an invite link and a `wrangler d1 execute` command to run. If someone forgets their password, another admin sends them a new invite, which resets it.
 
 Developer commands (Node 20+):
 
