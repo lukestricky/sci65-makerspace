@@ -3,6 +3,7 @@
 
   var main = document.querySelector('main');
   var pageKey = document.body.getAttribute('data-admin-page') || '/index';
+  var isCustom = document.body.getAttribute('data-admin-custom') === '1';
   if (!main) return;
 
   var INLINE = { A: 1, STRONG: 1, B: 1, EM: 1, I: 1, CODE: 1, BR: 1, SPAN: 1, SMALL: 1, SUB: 1, SUP: 1, MARK: 1 };
@@ -22,6 +23,8 @@
   var hoverItem = null;
   var ui = {};
   var SIGNED_OUT = 'Signed out — sign in again';
+  var firstStep = main.querySelector('details.step-toggle .step__num');
+  var stepStart = firstStep && parseInt(firstStep.textContent, 10) === 0 ? 0 : 1;
 
   /* ---------- helpers ---------- */
 
@@ -144,11 +147,25 @@
     Array.prototype.forEach.call(main.querySelectorAll('[data-admin-ui]'), function (n) { n.remove(); });
   }
 
-  function addTabLabels() {
-    Array.prototype.forEach.call(main.querySelectorAll('[role="tabpanel"]'), function (p) {
-      var tab = document.getElementById(p.getAttribute('aria-labelledby') || '');
-      p.insertBefore(h('div', { class: 'admin-tab-label', text: 'Tab: ' + (tab ? tab.textContent.trim() : p.id) }), p.firstChild);
+  function stepSections(root) {
+    return Array.prototype.filter.call(root.querySelectorAll('section.guide-block'), function (sec) {
+      return !!sec.querySelector('details.step-toggle');
     });
+  }
+
+  function addRow(after, label, onclick) {
+    after.after(h('div', { class: 'admin-addrow' }, [btn(label, onclick)]));
+  }
+
+  function addGuideButtons() {
+    Array.prototype.forEach.call(main.querySelectorAll('[data-guide-list]'), function (list) {
+      addRow(list, '+ New guide', newGuide);
+    });
+  }
+
+  function addStepButton() {
+    var steps = stepSections(main);
+    if (steps.length) addRow(steps[steps.length - 1], '+ Add step', addStep);
   }
 
   function addPhotoBars() {
@@ -174,7 +191,74 @@
     clearUI();
     markEditables();
     addPhotoBars();
-    addTabLabels();
+    addGuideButtons();
+    addStepButton();
+  }
+
+  function renumberSteps(root) {
+    Array.prototype.forEach.call(root.querySelectorAll('details.step-toggle .step__num'), function (n, i) {
+      n.textContent = String(stepStart + i);
+    });
+  }
+
+  function ensureStepIds(root) {
+    var used = {};
+    var steps = stepSections(root);
+    Array.prototype.forEach.call(root.querySelectorAll('[id]'), function (el) {
+      if (steps.indexOf(el) < 0) used[el.id] = true;
+    });
+    steps.forEach(function (sec) {
+      if (sec.id && !used[sec.id]) {
+        used[sec.id] = true;
+        return;
+      }
+      var titleEl = sec.querySelector('.step__title');
+      var slug = ((titleEl && titleEl.textContent) || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+      var base = 'step-' + (slug || 'untitled');
+      var id = base;
+      for (var n = 2; used[id]; n++) id = base + '-' + n;
+      used[id] = true;
+      sec.id = id;
+    });
+  }
+
+  function addStep() {
+    var steps = stepSections(main);
+    if (!steps.length) return;
+    var last = steps[steps.length - 1];
+    pushUndo();
+    var c = last.cloneNode(true);
+    c.removeAttribute('id');
+    Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (x) { x.removeAttribute('id'); });
+    Array.prototype.forEach.call(c.querySelectorAll('[data-admin-ui]'), function (x) { x.remove(); });
+    Array.prototype.forEach.call(c.querySelectorAll('[contenteditable]'), function (x) {
+      x.removeAttribute('contenteditable');
+      x.removeAttribute('spellcheck');
+    });
+    c.querySelector('.step__title').textContent = 'New step';
+    var content = c.querySelector('.step__content');
+    if (content) {
+      Array.prototype.forEach.call(content.querySelectorAll('.note, dl, .printer-cards'), function (x) { x.remove(); });
+      var lists = content.querySelectorAll('ol, ul');
+      Array.prototype.forEach.call(lists, function (l, i) { if (i) l.remove(); });
+      var list = lists[0];
+      if (!list) {
+        list = document.createElement('ol');
+        list.className = 'step-list';
+        content.insertBefore(list, content.firstChild);
+      }
+      list.innerHTML = '<li>Describe this step.</li>';
+    }
+    Array.prototype.forEach.call(c.querySelectorAll('.ph img'), function (img) { img.remove(); });
+    Array.prototype.forEach.call(c.querySelectorAll('.ph'), function (f) {
+      ['data-zoom', 'tabindex', 'role', 'aria-label'].forEach(function (a) { f.removeAttribute(a); });
+    });
+    c.querySelector('details').open = true;
+    last.after(c);
+    renumberSteps(main);
+    refresh();
+    markDirty();
+    c.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
   function enterEdit() {
@@ -440,6 +524,7 @@
       item.remove();
       hideItemBar();
     }
+    renumberSteps(main);
     refresh();
     markDirty();
     placeItemBar();
@@ -548,18 +633,6 @@
       if (label && label.indexOf('View full size') === 0) f.removeAttribute('aria-label');
     });
 
-    var tabs = c.querySelectorAll('[role="tab"]');
-    Array.prototype.forEach.call(tabs, function (t, i) {
-      t.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
-      if (i === 0) t.removeAttribute('tabindex');
-      else t.setAttribute('tabindex', '-1');
-      var panel = c.querySelector('#' + CSS.escape(t.getAttribute('aria-controls') || '_'));
-      if (panel) {
-        if (i === 0) panel.removeAttribute('hidden');
-        else panel.setAttribute('hidden', '');
-      }
-    });
-
     var all = c.querySelector('.btn-toggle-all');
     if (all) {
       all.textContent = 'Expand all';
@@ -569,19 +642,24 @@
   }
 
   function save() {
-    if (!dirty) return;
+    if (!dirty) return Promise.resolve(true);
+    renumberSteps(main);
+    ensureStepIds(main);
     setStatus('Saving…');
     ui.save.disabled = true;
-    api('/api/page?path=' + encodeURIComponent(pageKey), jsonOpts('PUT', { html: buildCleanHtml() }))
-      .then(function () {
+    return api('/api/page?path=' + encodeURIComponent(pageKey), jsonOpts('PUT', { html: buildCleanHtml() })).then(
+      function () {
         dirty = false;
         setStatus('Saved');
         updateButtons();
-      })
-      .catch(function (err) {
+        return true;
+      },
+      function (err) {
         setStatus(err.message, true);
         updateButtons();
-      });
+        return false;
+      }
+    );
   }
 
   function reload() {
@@ -624,6 +702,57 @@
     if (!confirm('Reset this page to the original built-in content? Your saved edits stay in History.')) return;
     api('/api/page?path=' + encodeURIComponent(pageKey), { method: 'DELETE' })
       .then(reload)
+      .catch(function (err) { setStatus(err.message, true); });
+  }
+
+  /* ---------- guides ---------- */
+
+  function newGuide() {
+    if (!dirty) return showNewGuide();
+    if (!confirm('Save your changes to this page first?')) return;
+    save().then(function (ok) { if (ok) showNewGuide(); });
+  }
+
+  function showNewGuide() {
+    var dlg = h('dialog', { class: 'admin-dialog', 'aria-label': 'New guide' });
+    var title = h('input', { type: 'text', class: 'admin-input', name: 'title', maxlength: '80', required: '', autocomplete: 'off' });
+    var summary = h('textarea', { class: 'admin-input', name: 'summary', maxlength: '200', rows: '3' });
+    var err = h('p', { class: 'admin-err', role: 'alert', hidden: '' });
+    var create = h('button', { type: 'submit', class: 'admin-btn admin-btn--gold', text: 'Create guide' });
+    var form = h('form', { class: 'admin-form admin-form--bare' }, [
+      field('Title', title), field('Summary (shown on the Guides page)', summary),
+      h('div', { class: 'admin-pop__row' }, [create, btn('Cancel', function () { dlg.close(); })]), err,
+    ]);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      err.hidden = true;
+      create.disabled = true;
+      api('/api/guides', jsonOpts('POST', { title: title.value, summary: summary.value }))
+        .then(function (data) {
+          dirty = false;
+          location.href = data.url + '?edit=1';
+        })
+        .catch(function (e2) {
+          err.textContent = e2.message;
+          err.hidden = false;
+          create.disabled = false;
+        });
+    });
+    dlg.appendChild(h('h2', { text: 'New guide' }));
+    dlg.appendChild(form);
+    dlg.addEventListener('close', function () { dlg.remove(); });
+    document.body.appendChild(dlg);
+    dlg.showModal();
+    title.focus();
+  }
+
+  function deleteGuide() {
+    if (!confirm("Delete this guide? Its card on the Guides page is removed too. You can't undo this from the editor.")) return;
+    api('/api/guides?path=' + encodeURIComponent(pageKey), { method: 'DELETE' })
+      .then(function () {
+        dirty = false;
+        location.href = '/guides';
+      })
       .catch(function (err) { setStatus(err.message, true); });
   }
 
@@ -766,12 +895,15 @@
 
   function buildUI() {
     ui.edit = btn('Edit page', function () { editing ? leaveEdit() : enterEdit(); }, 'admin-btn--gold');
-    ui.save = btn('Save', save);
+    ui.save = btn('Save', function () { save(); });
     ui.undo = btn('Undo', undo);
     ui.link = btn('Link', linkSelection);
     ui.link.addEventListener('mousedown', function (e) { e.preventDefault(); });
     ui.history = btn('History', showHistory);
     ui.reset = btn('Reset page', resetPage);
+    ui.del = btn('Delete guide', deleteGuide, 'admin-btn--delete');
+    ui.reset.hidden = isCustom;
+    ui.del.hidden = !isCustom;
     ui.view = h('a', { class: 'admin-btn', hidden: '', target: '_blank', rel: 'noopener', text: 'View live site' });
     ui.who = h('span', { class: 'admin-bar__who', text: 'Admin' });
     ui.admins = btn('Admins', showAdmins);
@@ -780,7 +912,7 @@
     ui.status = h('span', { class: 'admin-bar__status', role: 'status', 'aria-live': 'polite' });
 
     ui.bar = h('div', { class: 'admin-bar', role: 'toolbar', 'aria-label': 'Admin editor' }, [
-      ui.who, ui.edit, ui.save, ui.undo, ui.link, ui.history, ui.reset, ui.view, ui.admins, ui.signout, ui.signin, ui.status,
+      ui.who, ui.edit, ui.save, ui.undo, ui.link, ui.history, ui.reset, ui.del, ui.view, ui.admins, ui.signout, ui.signin, ui.status,
     ]);
     ui.itemBar = h('div', { class: 'admin-itembar', hidden: '', role: 'toolbar', 'aria-label': 'Item actions' }, [
       btn('↑', function () { itemAction('up'); }, 'admin-btn--sm'),

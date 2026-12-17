@@ -41,72 +41,38 @@
       </div>
     </header>
 
-    <!-- How-to tabs -->
+    <!-- How-to guides -->
     <section class="section pt-72 pb-24">
       <h2 class="section-title">How-to guides</h2>
     <div class="gold-bar gold-bar--section"></div>
-      <div class="tabs" role="tablist" aria-label="How-to guides">
-        <button type="button" class="tab" role="tab" id="tab-print" aria-selected="true" aria-controls="panel-print">3D printing</button>
-        <button type="button" class="tab" role="tab" id="tab-solder" aria-selected="false" aria-controls="panel-solder" tabindex="-1">Soldering</button>
-        <button type="button" class="tab" role="tab" id="tab-safety" aria-selected="false" aria-controls="panel-safety" tabindex="-1">Safety</button>
-      </div>
-      <div class="panel panel--32 tab-panels">
+      <div class="grid guide-cards" data-guide-list>
 
-        <div class="guide-split fade-in" role="tabpanel" id="panel-print" aria-labelledby="tab-print">
-          <div class="guide-split__text">
-            <h3>3D printing how-to</h3>
-            <ol class="guide-list">
-              <li>Set up Bambu Studio.</li>
-              <li>Slice for the X1E or H2S.</li>
-              <li>Export to the printer's microSD card (X1E) or USB drive (H2S), using the card readers on the wall.</li>
-              <li>Load filament in the AMS and clean the plate.</li>
-              <li>Start the print from Print Files.</li>
-            </ol>
-            <a class="link" href="https://wiki.bambulab.com/en/home">Bambu Lab Wiki (external)</a>
-            <div class="guide-actions"><a class="btn btn--navy" href="guide-3d-printing.html">Open full guide</a></div>
+        <article class="card guide-card rv" data-guide="/guide-3d-printing">
+          <figure class="ph ph--16x10"><span>3D printing guide photo</span></figure>
+          <div class="guide-card__body">
+            <h3 class="card-title card-title--md">3D printing</h3>
+            <p class="card-text">Set up Bambu Studio, slice for the X1E or H2S, and start a print.</p>
+            <a class="btn btn--navy" href="guide-3d-printing.html">Open guide</a>
           </div>
-          <div class="guide-split__media">
-            <figure class="ph ph--16x10 ph--round-8"><span>3D printing guide photo</span></figure>
-          </div>
-        </div>
+        </article>
 
-        <div class="guide-split fade-in" role="tabpanel" id="panel-solder" aria-labelledby="tab-solder" hidden>
-          <div class="guide-split__text">
-            <h3>Soldering basics</h3>
-            <ol class="guide-list">
-              <li>Turn the fan on and keep it close.</li>
-              <li>Clean and tin the tip.</li>
-              <li>Heat the pad and lead, then feed in solder.</li>
-              <li>Use flux for tricky joints.</li>
-              <li>Tin the tip and tidy up when done.</li>
-            </ol>
-            <div class="link-list">
-              <a class="link" href="#">[VIDEO LINK] Soldering basics video</a>
-              <a class="link" href="#">[RESOURCE LINK] Soldering reference</a>
-            </div>
-            <div class="guide-actions"><a class="btn btn--navy" href="guide-soldering.html">Open full guide</a></div>
+        <article class="card guide-card rv" data-guide="/guide-soldering">
+          <figure class="ph ph--16x10"><span>Soldering guide photo</span></figure>
+          <div class="guide-card__body">
+            <h3 class="card-title card-title--md">Soldering</h3>
+            <p class="card-text">Clean, safe solder joints at our electronics benches.</p>
+            <a class="btn btn--navy" href="guide-soldering.html">Open guide</a>
           </div>
-          <div class="guide-split__media">
-            <figure class="ph ph--16x10 ph--round-8"><span>Soldering guide photo</span></figure>
-          </div>
-        </div>
+        </article>
 
-        <div class="guide-split fade-in" role="tabpanel" id="panel-safety" aria-labelledby="tab-safety" hidden>
-          <div class="guide-split__text">
-            <h3>Soldering safety</h3>
-            <ul class="guide-list">
-              <li>Work with good ventilation.</li>
-              <li>Wear eye protection.</li>
-              <li>Keep the hot iron in its stand.</li>
-              <li>Wash your hands after using leaded solder.</li>
-            </ul>
-            <p>Not sure about a tool? Ask a supervisor first.</p>
-            <a class="link" href="#">Open full guide</a>
+        <article class="card guide-card rv" data-guide="">
+          <figure class="ph ph--16x10"><span>Safety guide photo</span></figure>
+          <div class="guide-card__body">
+            <h3 class="card-title card-title--md">Safety</h3>
+            <p class="card-text">Ventilation, eye protection and hot-iron safety.</p>
+            <p class="guide-card__soon">Full guide coming soon</p>
           </div>
-          <div class="guide-split__media">
-            <figure class="ph ph--16x10 ph--round-8"><span>Safety guide photo</span></figure>
-          </div>
-        </div>
+        </article>
 
       </div>
     </section>
